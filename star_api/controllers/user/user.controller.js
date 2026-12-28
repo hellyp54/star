@@ -11,16 +11,13 @@ const sendMail = require("../../utils/mails");
 // const emailSender = require("../../email/emailSender");
 
 module.exports = exports = {
-
     signIn: async (req, res) => {
-
         try {
+            const { email, mobileNo, password, role } = req.body;
 
-            const { email, password, role } = req.body;
-
-            // Find user with role
+            // Find user using email or mobile number
             const user = await db.user.findOne({
-                where: { email },
+                where: email ? { email } : { mobileNo },
                 include: [
                     {
                         model: db.role,
@@ -29,14 +26,15 @@ module.exports = exports = {
                 ]
             });
 
-            if (!user || user.role?.name !== role) {
+            // Check whether user exists
+            if (!user) {
                 return apiResponse.NOT_FOUND({
                     res,
                     message: messages.USER_NOT_FOUND
                 });
             }
 
-            // Check active status
+            // Check whether account is active
             if (!user.isActive) {
                 return apiResponse.UNAUTHORIZED({
                     res,
@@ -44,21 +42,29 @@ module.exports = exports = {
                 });
             }
 
+            // Check user role
+            if (!user.role || user.role.name !== role) {
+                return apiResponse.BAD_REQUEST({
+                    res,
+                    message: messages.INVALID_ROLE
+                });
+            }
+
             // Verify password
-            const isPasswordMatch = await helper.comparePassword({
+            const isMatch = await helper.comparePassword({
                 password,
                 hash: user.password
             });
 
-            if (!isPasswordMatch) {
+            if (!isMatch) {
                 return apiResponse.BAD_REQUEST({
                     res,
                     message: messages.INVALID_PASSWORD
                 });
             }
 
-            // Generate access token
-            const accessToken = helper.generateToken({
+            // Generate JWT token
+            const token = helper.generateToken({
                 data: {
                     id: user.id,
                     email: user.email,
@@ -66,84 +72,125 @@ module.exports = exports = {
                 }
             });
 
-            // Generate refresh token
-            const refreshToken = helper.generateToken({
-                data: {
-                    id: user.id,
-                    email: user.email,
-                    role: user.role.name
-                },
-                isRefresh: true
-            });
-
-            // Save refresh token in database
-            await user.update({
-                refreshTokens: refreshToken
-            });
-
+            // Send success response
             return apiResponse.OK({
                 res,
-                message: messages.USER_LOGIN,
+                message: "Login successful",
                 data: {
+                    token,
                     id: user.id,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
                     email: user.email,
-                    role: user.role.name,
-                    accessToken,
-                    refreshToken
+                    mobileNo: user.mobileNo,
+                    role: user.role.name
                 }
             });
 
         } catch (error) {
-
-            logger.error("Signin Error:", error);
+            console.error("SIGNIN ERROR:", error);
 
             return apiResponse.CATCH_ERROR({
                 res,
                 message: messages.INTERNAL_SERVER_ERROR
             });
-
         }
-
     },
 
     signUp: async (req, res) => {
-        if (await db.user.findOne({ where: { email: req.body.email } }))
-            return apiResponse.BAD_REQUEST({ res, message: messages.EMAIL_ALREADY_EXISTS });
+        try {
+            // Check whether email already exists
+            if (await db.user.findOne({ where: { email: req.body.email } })) {
+                return apiResponse.BAD_REQUEST({
+                    res,
+                    message: messages.EMAIL_ALREADY_EXISTS
+                });
+            }
 
-        // Signup only ever set roleType (a flat string column) and never roleId,
-        // so self-registered users had no `role` association — the same one
-        // signIn/auth.js rely on for every other user. Resolving it here keeps
-        // every user (signup or admin/seed-created) on the one role mechanism.
-        const role = await db.role.findOne({ where: { name: req.body.roleType } });
-        if (!role) return apiResponse.BAD_REQUEST({ res, message: messages.INVALID_ROLE });
+            // Find role
+            const role = await db.role.findOne({
+                where: { name: req.body.roleType }
+            });
 
-        await db.user.create({
-            ...req.body,
-            roleId: role.id,
-            password: await helper.hashPassword({ password: req.body.password })
-        });
-        const data = [
-            {
-                title: "You’re officially IN ✅, Welcome to Teezcot🎉, Where Tees Speak Louder📢 Than Words.",
-                description: "Style meets attitude😎, and comfort comes with high standard✨. You’re not just buying t-shirts — you’re choosing premium fits, bold drops, and designs‼️",
+            if (!role) {
+                return apiResponse.BAD_REQUEST({
+                    res,
+                    message: messages.INVALID_ROLE
+                });
             }
-        ]
-        const userEmailData = [
-            {
-                title: "🎉New Member, Has Just Arrived‼️ — a new user just vibed with the teezcot frequency!",
-                description: "Want to know more? Check your dashboard for complete user info & it's other details"
+
+            // Create user
+            const user = await db.user.create({
+                ...req.body,
+                roleId: role.id,
+                password: await helper.hashPassword({
+                    password: req.body.password
+                })
+            });
+
+            // Welcome email
+            const data = [
+                {
+                    title: "You’re officially IN ✅, Welcome to Teezcot🎉",
+                    description: "Welcome to Teezcot! Thank you for registering with us."
+                }
+            ];
+
+            // Admin notification email
+            const userEmailData = [
+                {
+                    title: "New Member Registered!",
+                    description: "A new user has registered. Check your dashboard for details."
+                }
+            ];
+
+            const adminData = [
+                {
+                    firstName: "Teezcot",
+                    lastName: "Apparel Solutions",
+                    email: "contact@teezcot.com.au"
+                }
+            ];
+
+            // Send emails separately so email errors don't affect signup
+            try {
+                await emailSender(req.body, data, "simple");
+            } catch (emailError) {
+                console.error(
+                    "USER WELCOME EMAIL ERROR:",
+                    emailError.response?.data || emailError.message
+                );
             }
-        ]
-        const userdata = [
-            {
-                firstName: "Teezcot",
-                lastName: "Apparel Solutions",
-                email: "contact@teezcot.com.au"
+
+            try {
+                await emailSender(adminData, userEmailData, "simple");
+            } catch (emailError) {
+                console.error(
+                    "ADMIN NOTIFICATION EMAIL ERROR:",
+                    emailError.response?.data || emailError.message
+                );
             }
-        ]
-        await emailSender(req.body, data, "simple");
-        await emailSender(userdata, userEmailData, "simple");
-        return apiResponse.OK({ res, message: messages.USER_SIGNED_UP_SUCCESSFULLY });
+
+            // Return success even if email sending fails
+            return apiResponse.OK({
+                res,
+                message: messages.USER_SIGNED_UP_SUCCESSFULLY,
+                data: {
+                    id: user.id,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                    email: user.email
+                }
+            });
+
+        } catch (error) {
+            console.error("SIGNUP ERROR:", error);
+
+            return apiResponse.CATCH_ERROR({
+                res,
+                message: messages.INTERNAL_SERVER_ERROR
+            });
+        }
     },
 
     // Previously this reset the password directly given only an email —
