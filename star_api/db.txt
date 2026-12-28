@@ -1,0 +1,16 @@
+
+// Creating New Model
+
+npx sequelize-cli model:generate --name Role --attributes name:string
+
+
+// migrate 
+
+npx sequelize-cli db:migrate
+
+npx sequelize-cli migration:generate --name create-users
+
+
+
+npx sequelize-cli db:migrate:undo:all
+

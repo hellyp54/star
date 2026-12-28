@@ -1,0 +1,49 @@
+// src\components\pages\UserPanel\LandingPage\Features\features.scss
+@use "../../../../../styles/variable" as *;
+@use "sass:color";
+
+.features_bar_section {
+  background: $navy;
+  padding: 20px 5%;
+  border-top: 4px solid $gold;
+
+  .features_container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .feature_item {
+    color: $white;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+
+    .check_icon {
+      background: $deepGreen;
+      color: $white;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .features_container {
+      justify-content: center;
+      gap: 20px 30px;
+    }
+  }
+}

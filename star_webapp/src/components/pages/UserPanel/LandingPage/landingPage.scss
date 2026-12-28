@@ -1,0 +1,112 @@
+// src\components\pages\UserPanel\LandingPage\landingPage.scss
+@use '../../../../styles/variable' as *;
+@use 'sass:color';
+
+.landing_page_wrapper {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: $navy;
+    background-color: $gray_50;
+    overflow-x: hidden;
+    line-height: 1.5;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    section {
+        padding: 100px 5%;
+
+        @media (max-width: 768px) {
+            padding: 60px 5%;
+        }
+    }
+
+    /* Solves background monotonous issue & separates side-by-side content */
+    .split_section_wrapper {
+        background: $gray_50;
+        /* Base background */
+        padding: 80px 5%;
+    }
+
+    .split_section_container {
+        display: grid;
+        grid-template-columns: 1fr 1px 1fr;
+        /* 1px middle column for vertical divider */
+        gap: 50px;
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 60px;
+        align-items: stretch;
+
+        /* White Box to break up the blue/grey backgrounds */
+        background: $white;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba($navy, 0.05);
+
+        .divider {
+            width: 1px;
+            height: 100%;
+            background: $gray_200;
+        }
+
+        section {
+            padding: 0; // Strip global section padding inside the grid
+            height: 100%;
+        }
+
+        @media (max-width: 1024px) {
+            grid-template-columns: 1fr;
+            /* Stack columns on smaller screens */
+            gap: 40px;
+            padding: 40px 5%;
+
+            .divider {
+                width: 100%;
+                /* Switch to horizontal divider on mobile */
+                height: 1px;
+            }
+        }
+    }
+
+    .section_title {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 50px;
+        color: $navy;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        position: relative;
+
+        &::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: $festiveRed;
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+    }
+}

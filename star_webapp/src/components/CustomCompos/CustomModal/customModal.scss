@@ -1,0 +1,245 @@
+// src\components\CustomCompos\CustomModal\customModal.scss
+@use '../../../styles/variable' as *;
+
+.modal_overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    background: rgba($brand_deep, 0.64);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-family: $font-family;
+    backdrop-filter: blur(6px);
+    animation: modalBackdropFade 0.22s ease;
+
+    .modal_container {
+        background: $white;
+        width: 100%;
+        max-height: 92dvh;
+        border-radius: 18px;
+        border: 1px solid rgba($white, 0.16);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 28px 64px -12px rgba($brand_deep, 0.38);
+        animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &.full {
+            max-width: 100%;
+            height: 100%;
+            max-height: 100dvh;
+            border-radius: 0;
+        }
+
+        &.xxl {
+            max-width: 94%;
+        }
+
+        &.xl {
+            max-width: 1040px;
+        }
+
+        &.large {
+            max-width: 920px;
+        }
+
+        &.medium {
+            max-width: 720px;
+        }
+
+        &.small {
+            max-width: 480px;
+        }
+
+        .modal_header,
+        .modal_footer {
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            z-index: 2;
+        }
+
+        .modal_header {
+            top: 0;
+            background: linear-gradient(135deg, $navy 0%, $brand_deep 100%);
+            color: $white;
+            border-bottom: 3px solid $gold;
+            gap: 12px;
+
+            h4 {
+                font-family: $font-heading;
+                font-size: 18px;
+                font-weight: 700;
+                letter-spacing: -0.2px;
+                color: $white;
+                margin: 0;
+            }
+
+            .close_button {
+                width: 34px;
+                height: 34px;
+                flex-shrink: 0;
+                background: rgba($white, 0.1);
+                border: 1px solid rgba($white, 0.14);
+                color: $white;
+                cursor: pointer;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 9px;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $gold;
+                    border-color: $gold;
+                    color: $navy;
+                    transform: rotate(90deg);
+                }
+            }
+        }
+
+        .modal_body {
+            padding: 24px;
+            height: 100%;
+            overflow-y: auto;
+            color: $gray_700;
+            line-height: 1.65;
+
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: $gray_300;
+                border-radius: 999px;
+            }
+        }
+
+        .modal_footer {
+            bottom: 0;
+            justify-content: flex-end;
+            gap: 12px;
+            background: $lightGreyBlue;
+            border-top: 1px solid $gray_200;
+        }
+    }
+
+    &.modal_size_big .modal_container {
+        height: 100%;
+    }
+}
+
+@keyframes modalBackdropFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .modal_overlay .modal_container {
+
+        &.xl,
+        &.large {
+            max-width: 96%;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .modal_overlay {
+        padding: 12px;
+
+        .modal_container {
+            border-radius: 14px;
+            max-height: 94dvh;
+
+            .modal_header {
+                padding: 14px 18px;
+
+                h4 {
+                    font-size: 16px;
+                }
+            }
+
+            .modal_body {
+                padding: 18px;
+            }
+
+            .modal_footer {
+                padding: 14px 18px;
+                flex-wrap: wrap;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .modal_overlay {
+        padding: 10px;
+
+        .modal_container .modal_footer {
+            gap: 8px;
+
+            >* {
+                flex: 1 1 auto;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .modal_overlay {
+        padding: 6px;
+
+        .modal_container {
+            border-radius: 12px;
+
+            .modal_header {
+                padding: 12px 14px;
+
+                h4 {
+                    font-size: 14.5px;
+                }
+
+                .close_button {
+                    width: 30px;
+                    height: 30px;
+                    font-size: 12px;
+                }
+            }
+
+            .modal_body {
+                padding: 14px;
+            }
+
+            .modal_footer {
+                padding: 10px 14px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    }
+}

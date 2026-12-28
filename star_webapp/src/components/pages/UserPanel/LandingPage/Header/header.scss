@@ -1,0 +1,123 @@
+// src\components\pages\UserPanel\LandingPage\Header\header.scss
+@use "../../../../../styles/variable" as *;
+@use "sass:color";
+
+.header_section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  background: rgba($white, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $gray_200;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .logo_block {
+    height: 60px;
+    display: flex;
+    align-items: center;
+
+    img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+  }
+
+  .action_block {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    .contact_number {
+      font-weight: 700;
+      font-size: 16px;
+      color: $navy;
+      text-decoration: none;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $festiveRed;
+      }
+    }
+
+    .quote_btn {
+      background-color: $gold;
+      color: $navy;
+      border: none;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba($gold, 0.3);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: color.adjust($gold, $lightness: -5%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba($gold, 0.4);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 12px 5%;
+
+    .logo_block {
+      height: 48px;
+    }
+
+    .action_block {
+      gap: 16px;
+
+      .quote_btn {
+        padding: 10px 16px;
+        font-size: 14px;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .logo_block {
+      height: 36px;
+    }
+
+    .action_block {
+
+      .contact_number {
+        font-size: 14px;
+      }
+
+      .quote_btn {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+    }
+  }
+
+  @media (max-width: 575px) {
+    flex-direction: column;
+    gap: 10px;
+
+    .logo_block {
+      height: 30px;
+    }
+
+    .action_block {
+      width: 100%;
+      justify-content: space-between;
+
+      .contact_number {
+        font-size: 12px;
+      }
+
+      .quote_btn {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+    }
+  }
+};

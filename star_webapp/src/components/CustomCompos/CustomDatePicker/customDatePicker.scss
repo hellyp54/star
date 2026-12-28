@@ -1,0 +1,344 @@
+// src\components\CustomCompos\CustomDatePicker\customDatePicker.scss
+@use '../../../styles/variable' as *;
+
+.sp_custom_datepicker {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    .dp_prefix_icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 14px;
+        color: $gray_400;
+        pointer-events: none;
+        z-index: 2;
+        transition: color 0.2s ease;
+    }
+
+    .react-datepicker-wrapper {
+        width: 100%;
+        display: block;
+
+        .react-datepicker__input-container {
+            width: 100%;
+            display: block;
+
+            input.sp_dp_input {
+                width: 100%;
+                height: 44px;
+                padding: 0 38px 0 42px !important;
+                border-radius: 10px;
+                border: 1.5px solid $gray_200;
+                background: $gray_50;
+                font-family: $font-family;
+                font-size: 13.5px;
+                line-height: 44px;
+                color: $navy;
+                outline: none;
+                cursor: pointer;
+                box-sizing: border-box;
+                transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+
+                &::placeholder {
+                    color: $gray_400;
+                }
+
+                &:focus {
+                    background: $white;
+                    border-color: $navy;
+                    box-shadow: 0 0 0 3px rgba($navy, 0.08);
+                }
+            }
+        }
+    }
+
+    &:focus-within .dp_prefix_icon {
+        color: $navy;
+    }
+
+    .dp_clear_btn {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: $gray_400;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        cursor: pointer;
+        z-index: 2;
+        transition: background 0.18s ease, color 0.18s ease;
+
+        &:hover {
+            background: $lightGreyBlue;
+            color: $festiveRed;
+        }
+    }
+
+    &.has_error {
+        .dp_prefix_icon {
+            color: $festiveRed;
+        }
+
+        .react-datepicker-wrapper .react-datepicker__input-container input.sp_dp_input {
+            border-color: $festiveRed;
+            background: rgba($festiveRed, 0.03);
+        }
+    }
+
+    &.is_disabled {
+        opacity: 0.65;
+        pointer-events: none;
+    }
+}
+
+/* Portal Wrapper Above Modals */
+#sp-datepicker-portal {
+    position: relative;
+    z-index: 9999;
+
+    .react-datepicker-popper {
+        z-index: 9999 !important;
+    }
+}
+
+/* Theme Calendar Popup */
+.sp_dp_calendar {
+    font-family: $font-family !important;
+    border: 1px solid $gray_200 !important;
+    border-radius: 16px !important;
+    background: $white !important;
+    box-shadow: 0 24px 52px -16px rgba($navy, 0.26) !important;
+    overflow: hidden;
+    width: 296px;
+    max-width: calc(100vw - 24px);
+
+    .react-datepicker__triangle {
+        display: none;
+    }
+
+    .react-datepicker__month-container {
+        width: 100%;
+    }
+
+    .react-datepicker__header {
+        background: $white;
+        border-bottom: 1px solid $gray_200;
+        padding: 0;
+    }
+
+    .sp_dp_header_shell {
+        width: 100%;
+
+        .sp_dp_header_bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 14px;
+            background: $lightGreyBlue;
+
+            .dp_nav_btn {
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                border: 1px solid $gray_200;
+                background: $white;
+                color: $navy;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover:not(:disabled) {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                }
+
+                &:disabled {
+                    opacity: 0.35;
+                    cursor: not-allowed;
+                }
+            }
+
+            .dp_header_selectors {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+
+                .dp_range_label {
+                    font-family: $font-heading;
+                    font-size: 13.5px;
+                    font-weight: 800;
+                    color: $navy;
+                }
+
+                .dp_mode_pill {
+                    padding: 5px 10px;
+                    border-radius: 8px;
+                    border: 1px solid transparent;
+                    background: $white;
+                    font-family: $font-heading;
+                    font-size: 13px;
+                    font-weight: 800;
+                    color: $navy;
+                    cursor: pointer;
+                    transition: all 0.18s ease;
+
+                    &:hover,
+                    &.active {
+                        background: $navy;
+                        color: $white;
+                    }
+
+                    &.year_pill {
+                        border-color: rgba($navy, 0.15);
+                    }
+                }
+            }
+        }
+
+        /* Year & Month Drill-Down Grid */
+        .sp_dp_drill_grid {
+            padding: 12px 14px 16px;
+            background: $white;
+
+            .drill_hint {
+                display: block;
+                text-align: center;
+                font-family: $font-heading;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.7px;
+                color: $gray_400;
+                margin-bottom: 10px;
+            }
+
+            .drill_cells {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+
+                .drill_cell {
+                    padding: 10px 6px;
+                    border-radius: 10px;
+                    border: 1px solid $gray_200;
+                    background: $gray_50;
+                    font-family: $font-heading;
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: $navy;
+                    cursor: pointer;
+                    transition: all 0.18s ease;
+
+                    &:hover:not(:disabled) {
+                        background: $lightGreyBlue;
+                        border-color: $navy;
+                    }
+
+                    &.active {
+                        background: $navy;
+                        border-color: $navy;
+                        color: $white;
+                    }
+
+                    &:disabled {
+                        opacity: 0.32;
+                        cursor: not-allowed;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Hide day names & day grid while in Year or Month drill-down mode */
+    &.view_mode_year,
+    &.view_mode_month {
+
+        .react-datepicker__day-names,
+        .react-datepicker__month {
+            display: none !important;
+        }
+    }
+
+    .react-datepicker__day-names {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        padding: 8px 10px 4px;
+        background: $white;
+
+        .react-datepicker__day-name {
+            width: auto;
+            margin: 0;
+            font-family: $font-heading;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: $gray_400;
+        }
+    }
+
+    .react-datepicker__month {
+        margin: 0;
+        padding: 6px 10px 12px;
+
+        .react-datepicker__week {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+        }
+
+        .react-datepicker__day {
+            width: 34px;
+            height: 34px;
+            line-height: 34px;
+            margin: 1px auto;
+            border-radius: 9px;
+            font-family: $font-heading;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: $navy;
+            transition: background 0.16s ease, color 0.16s ease;
+
+            &:hover:not(.react-datepicker__day--disabled) {
+                background: $lightGreyBlue;
+                color: $navy;
+            }
+
+            &--today {
+                border: 1.5px solid $gold;
+                font-weight: 800;
+            }
+
+            &--selected,
+            &--keyboard-selected {
+                background: $navy !important;
+                color: $white !important;
+                font-weight: 800;
+            }
+
+            &--outside-month {
+                color: $gray_300;
+            }
+
+            &--disabled {
+                color: $gray_300;
+                cursor: not-allowed;
+            }
+        }
+    }
+}

@@ -1,0 +1,242 @@
+// src\components\pages\UserPanel\HomePage\sections\PopularCategories\popularCategories.scss
+@use '../../../../../../styles/variable' as *;
+
+.popular_categories_section {
+    padding: 92px 0;
+    background: $white;
+    border-bottom: 1px solid $gray_200;
+    overflow-x: clip;
+
+    .pop_cat_header {
+        text-align: center;
+        margin-bottom: 44px;
+
+        .pop_kicker {
+            display: inline-block;
+            font-family: $font-heading;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: $deepGreen;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 3.4vw, 42px);
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            color: $navy;
+
+            em {
+                font-style: italic;
+                font-weight: 700;
+                color: $navy;
+            }
+        }
+    }
+
+    .pop_cat_grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 36px;
+
+        >div {
+            min-width: 0;
+        }
+
+        .pop_cat_card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            height: 100%;
+            min-height: 118px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            background: $gray_50;
+            border: 1px solid $gray_200;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease,
+                box-shadow 0.25s ease;
+
+            .cat_text_col {
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+
+                h3 {
+                    font-family: $font-heading;
+                    font-size: 16px;
+                    font-weight: 800;
+                    color: $navy;
+                    line-height: 1.25;
+                }
+
+                span {
+                    font-size: 12.5px;
+                    font-weight: 500;
+                    color: $gray_500;
+                }
+            }
+
+            .cat_img_col {
+                width: 82px;
+                height: 82px;
+                flex-shrink: 0;
+                border-radius: 12px;
+                overflow: hidden;
+                background: $white;
+                border: 1px solid $gray_100;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+            }
+
+            &:hover {
+                transform: translateY(-4px);
+                background: $lightGreyBlue;
+                border-color: rgba($navy, 0.3);
+                box-shadow: 0 18px 34px -20px rgba($navy, 0.18);
+
+                .cat_img_col img {
+                    transform: scale(1.08);
+                }
+            }
+        }
+    }
+
+    .pop_cat_footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+
+        .pop_cta_buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .pop_trust_perks {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+
+            span {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-size: 13px;
+                font-weight: 600;
+                color: $gray_600;
+
+                .perk_dot {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: $gold;
+                    flex-shrink: 0;
+                }
+            }
+        }
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 1440px) {
+        padding: 108px 0 92px;
+
+        .pop_cat_grid {
+            gap: 22px;
+        }
+    }
+
+    @media (max-width: 1199px) {
+        .pop_cat_grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 991px) {
+        padding: 76px 0;
+
+        .pop_cat_grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        padding: 64px 0;
+    }
+
+    @media (max-width: 575px) {
+        padding: 52px 0;
+
+        .pop_cat_header {
+            margin-bottom: 28px;
+        }
+
+        .pop_cat_grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+
+            .pop_cat_card {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                min-height: 0;
+                padding: 12px;
+                gap: 10px;
+
+                .cat_img_col {
+                    width: 100%;
+                    height: 110px;
+                }
+
+                .cat_text_col h3 {
+                    font-size: 14.5px;
+                }
+            }
+        }
+
+        .pop_cat_footer .pop_trust_perks {
+            gap: 8px 14px;
+
+            span {
+                font-size: 12px;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        padding: 40px 0;
+
+        .pop_cat_grid {
+            grid-template-columns: minmax(0, 1fr);
+
+            .pop_cat_card {
+                flex-direction: row;
+                align-items: center;
+                padding: 12px 14px;
+
+                .cat_img_col {
+                    width: 64px;
+                    height: 64px;
+                }
+            }
+        }
+    }
+};

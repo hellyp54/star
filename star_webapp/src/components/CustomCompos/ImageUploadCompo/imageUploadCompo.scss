@@ -1,0 +1,218 @@
+// src\components\CustomCompos\ImageUploadCompo\imageUploadCompo.scss
+@use '../../../styles/variable' as *;
+
+.image_upload_file_wrapper {
+    width: 100%;
+    font-family: $font-family;
+
+    .upload_container {
+        width: 100%;
+        min-height: 112px;
+        padding: 16px 20px;
+        border: 1.5px dashed rgba($navy, 0.35);
+        border-radius: 14px;
+        background: $lightGreyBlue;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+
+        &:hover,
+        &.is_dragging {
+            background: rgba($lightGreyBlue, 0.65);
+            border-color: $navy;
+            box-shadow: 0 0 0 4px rgba($navy, 0.06);
+        }
+
+        .upload_label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+            text-align: left;
+
+            .upload_icon_badge {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                background: $navy;
+                color: $white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                transition: transform 0.22s ease;
+            }
+
+            &:hover .upload_icon_badge {
+                transform: translateY(-2px);
+            }
+
+            .upload_copy {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                min-width: 0;
+
+                strong {
+                    font-family: $font-heading;
+                    font-size: 13.5px;
+                    font-weight: 700;
+                    color: $navy;
+                }
+
+                span {
+                    font-size: 12px;
+                    color: $gray_500;
+                    overflow-wrap: break-word;
+                }
+            }
+        }
+
+        .loader_state {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: $navy;
+
+            .loader_spinner {
+                width: 22px;
+                height: 22px;
+                border: 2.5px solid rgba($navy, 0.2);
+                border-top-color: $navy;
+                border-radius: 50%;
+                animation: imgUploadSpin 0.85s linear infinite;
+            }
+        }
+    }
+
+    .image_preview_container {
+        margin-top: 14px;
+
+        .image_grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .image_box_wrapper {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            border-radius: 12px;
+            border: 1px solid $gray_200;
+            overflow: hidden;
+            background: $white;
+            box-shadow: 0 4px 12px rgba($navy, 0.06);
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .file_doc_preview {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                padding: 8px 6px;
+                text-align: center;
+
+                &.pdf_type {
+                    background: rgba($festiveRed, 0.06);
+                    color: $festiveRed;
+                }
+
+                &.vector_type {
+                    background: $lightGreyBlue;
+                    color: $navy;
+                }
+
+                small {
+                    margin-top: 6px;
+                    font-size: 10.5px;
+                    font-weight: 600;
+                    color: $gray_700;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    width: 100%;
+                }
+            }
+
+            .remove_btn {
+                position: absolute;
+                top: 5px;
+                right: 5px;
+                background: rgba($brand_deep, 0.72);
+                border: none;
+                border-radius: 50%;
+                color: $white;
+                width: 22px;
+                height: 22px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                transition: background 0.2s ease;
+
+                &:hover {
+                    background: $festiveRed;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 575px) {
+        .upload_container {
+            padding: 14px;
+
+            .upload_label {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        .upload_container {
+            min-height: 96px;
+            padding: 12px 10px;
+
+            .upload_label {
+                .upload_icon_badge {
+                    width: 36px;
+                    height: 36px;
+                }
+
+                .upload_copy {
+                    strong {
+                        font-size: 12.5px;
+                    }
+
+                    span {
+                        font-size: 11px;
+                    }
+                }
+            }
+        }
+
+        .image_preview_container .image_box_wrapper {
+            width: 72px;
+            height: 72px;
+        }
+    }
+}
+
+@keyframes imgUploadSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,596 @@
+// src\components\pages\AdminPanel\OrdersManagement\ordersManagement.scss
+@use '../../../../styles/variable' as *;
+
+.orders_management_page {
+    width: 100%;
+    min-width: 0;
+
+    .ord_id_cell,
+    .ord_customer_cell,
+    .ord_total_cell,
+    .ord_delivery_cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .ord_primary_txt {
+        font-family: $font-heading;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: $navy;
+        line-height: 1.35;
+    }
+
+    .ord_sub_meta {
+        font-size: 11.5px;
+        color: $gray_500;
+        overflow-wrap: break-word;
+    }
+
+    .ord_price_val {
+        font-family: $font-heading;
+        font-size: 14.5px;
+        font-weight: 800;
+        color: $navy;
+        white-space: nowrap;
+    }
+
+    .ord_courier_txt {
+        font-family: $font-heading;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: $navy;
+    }
+
+    .ord_items_cell {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+
+        .ord_items_meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+
+            .ord_more_count {
+                font-size: 11.5px;
+                font-weight: 700;
+                color: $deepGreen;
+            }
+
+            .ord_item_specs_line {
+                display: inline-flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 5px;
+                font-size: 11.5px;
+                color: $gray_600;
+
+                strong {
+                    color: $navy;
+                }
+            }
+        }
+    }
+}
+
+/* Shared Colour Swatch Dot */
+.ord_swatch_dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba($black, 0.25);
+    flex-shrink: 0;
+}
+
+/* =========================================================================
+   VIEW MODAL STYLES (Portaled inside CustomModal)
+   ========================================================================= */
+.ord_view_stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .ord_view_sub {
+        font-family: $font-family;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: $gray_500;
+    }
+}
+
+.ord_contact_link {
+    color: $navy;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.18s ease;
+
+    &:hover {
+        color: $deepGreen;
+    }
+}
+
+.ord_address_line {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-family: $font-family;
+    font-weight: 600;
+    line-height: 1.5;
+
+    svg {
+        margin-top: 3px;
+        color: $deepGreen;
+        flex-shrink: 0;
+    }
+}
+
+.ord_courier_view {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    svg {
+        color: $deepGreen;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+}
+
+.ord_muted_txt {
+    font-family: $font-family;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-style: italic;
+    color: $gray_400;
+}
+
+.ord_note_para {
+    margin: 0;
+    font-family: $font-family;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: $gray_700;
+    white-space: pre-line;
+}
+
+/* Ordered Line Items List Inside View Modal */
+.ord_view_items_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .ord_view_item_card {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: start;
+        padding: 14px;
+        border-radius: 12px;
+        background: $white;
+        border: 1px solid $gray_200;
+
+        .ord_item_details_col {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .ord_item_head {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+
+                strong {
+                    font-family: $font-heading;
+                    font-size: 14px;
+                    font-weight: 800;
+                    color: $navy;
+                }
+            }
+
+            .ord_item_meta_chips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px 12px;
+                font-family: $font-family;
+                font-size: 12px;
+                font-weight: 500;
+                color: $gray_600;
+
+                .ord_meta_pill {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
+
+                    svg {
+                        font-size: 11px;
+                        color: $deepGreen;
+                    }
+
+                    strong {
+                        color: $navy;
+                    }
+
+                    em {
+                        font-style: normal;
+                        color: $deepGreen;
+                        font-weight: 600;
+                    }
+                }
+            }
+
+            .ord_sizes_row {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 6px;
+
+                .sizes_lbl {
+                    font-family: $font-heading;
+                    font-size: 11px;
+                    font-weight: 700;
+                    color: $gray_500;
+                }
+            }
+
+            .ord_artwork_strip {
+                padding-top: 8px;
+                border-top: 1px dashed $gray_200;
+
+                .ord_art_bar {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                    padding: 8px 10px;
+                    border-radius: 10px;
+                    background: $gray_50;
+                    border: 1px solid $gray_200;
+                }
+
+                .ord_art_attached {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 9px;
+                    min-width: 0;
+
+                    .ord_art_mini_thumb {
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 7px;
+                        object-fit: cover;
+                        border: 1px solid $gray_200;
+                        background: $white;
+                        flex-shrink: 0;
+                    }
+
+                    .ord_art_ico_box {
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 7px;
+                        background: $white;
+                        border: 1px solid $gray_200;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 15px;
+                        flex-shrink: 0;
+
+                        .art_ic_pdf {
+                            color: $festiveRed;
+                        }
+
+                        .art_ic_vec,
+                        .art_ic_img {
+                            color: $deepGreen;
+                        }
+                    }
+
+                    .ord_art_file_txt {
+                        display: flex;
+                        align-items: center;
+                        flex-wrap: wrap;
+                        gap: 6px;
+                        min-width: 0;
+
+                        .ord_art_name {
+                            font-family: $font-heading;
+                            font-size: 12.5px;
+                            font-weight: 700;
+                            color: $navy;
+                            overflow-wrap: anywhere;
+                        }
+                    }
+                }
+
+                .ord_art_actions {
+                    display: inline-flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 6px;
+
+                    .ord_art_btn {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 5px;
+                        padding: 6px 11px;
+                        border-radius: 8px;
+                        font-family: $font-heading;
+                        font-size: 11.5px;
+                        font-weight: 700;
+                        cursor: pointer;
+                        transition: all 0.18s ease;
+
+                        svg {
+                            font-size: 11px;
+                        }
+
+                        &.preview_btn {
+                            border: 1px solid rgba($navy, 0.3);
+                            background: $white;
+                            color: $navy;
+
+                            &:hover {
+                                background: $navy;
+                                border-color: $navy;
+                                color: $white;
+                            }
+                        }
+
+                        &.download_btn {
+                            border: 1px solid $deepGreen;
+                            background: $deepGreen;
+                            color: $white;
+
+                            &:hover:not(:disabled) {
+                                background: $navy;
+                                border-color: $navy;
+                            }
+
+                            &:disabled {
+                                opacity: 0.6;
+                                cursor: not-allowed;
+                            }
+                        }
+                    }
+                }
+
+                .ord_art_none {
+                    font-family: $font-family;
+                    font-size: 11.5px;
+                    font-weight: 500;
+                    font-style: italic;
+                    color: $gray_400;
+                }
+            }
+        }
+
+        .ord_item_price_col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+            white-space: nowrap;
+
+            span {
+                font-family: $font-family;
+                font-size: 11.5px;
+                font-weight: 500;
+                color: $gray_500;
+            }
+
+            strong {
+                font-family: $font-heading;
+                font-size: 15.5px;
+                font-weight: 800;
+                color: $navy;
+            }
+        }
+
+        @media (max-width: 640px) {
+            grid-template-columns: minmax(0, 1fr);
+
+            .ord_item_price_col {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: baseline;
+                padding-top: 8px;
+                border-top: 1px solid $gray_100;
+            }
+        }
+    }
+}
+
+/* Financial Summary Box Inside View Modal */
+.ord_financial_box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: $white;
+    border: 1px solid $gray_200;
+
+    .fin_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: $font-family;
+        font-size: 13px;
+        font-weight: 500;
+        color: $gray_600;
+
+        strong {
+            font-family: $font-heading;
+            font-weight: 700;
+            color: $navy;
+            white-space: nowrap;
+        }
+
+        &.is_discount {
+            color: $deepGreen;
+
+            strong {
+                color: $deepGreen;
+            }
+        }
+
+        &.is_grand {
+            margin-top: 4px;
+            padding-top: 10px;
+            border-top: 1.5px solid $gray_200;
+            font-family: $font-heading;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: $navy;
+
+            strong {
+                font-size: 18px;
+                font-weight: 800;
+                color: $deepGreen;
+            }
+        }
+    }
+}
+
+/* =========================================================================
+   ARTWORK PREVIEW MODAL STYLES (Portaled inside CustomModal)
+   ========================================================================= */
+.ord_art_preview_modal {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .art_preview_meta_bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: $gray_50;
+        border: 1px solid $gray_200;
+
+        .art_preview_prod_txt {
+            font-family: $font-heading;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: $navy;
+        }
+    }
+
+    .art_preview_canvas {
+        width: 100%;
+        min-height: 240px;
+        max-height: 460px;
+        padding: 18px;
+        border-radius: 14px;
+        border: 1px solid $gray_200;
+        background:
+            repeating-conic-gradient($gray_100 0% 25%, $white 0% 50%) 50% / 18px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        img {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 28px -12px rgba($navy, 0.25);
+        }
+    }
+
+    .art_preview_pdf_frame {
+        width: 100%;
+        height: 440px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid $gray_200;
+        background: $gray_50;
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    }
+
+    .art_preview_vector_box {
+        padding: 36px 24px;
+        border-radius: 14px;
+        background: $lightGreyBlue;
+        border: 1.5px dashed rgba($navy, 0.28);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        .vec_big_icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: $white;
+            border: 1px solid $gray_200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: $navy;
+        }
+
+        strong {
+            font-family: $font-heading;
+            font-size: 15px;
+            font-weight: 800;
+            color: $navy;
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            max-width: 420px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: $gray_600;
+            margin: 0;
+        }
+    }
+}
+
+.ord_open_tab_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid $gray_300;
+    background: $white;
+    color: $navy;
+    font-family: $font-heading;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.18s ease;
+
+    svg {
+        font-size: 11px;
+        color: $deepGreen;
+    }
+
+    &:hover {
+        background: $lightGreyBlue;
+        border-color: $navy;
+    }
+}

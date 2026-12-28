@@ -1,0 +1,171 @@
+// src\components\pages\UserPanel\LandingPage\ProductRanges\productRanges.scss
+@use "../../../../../styles/variable" as *;
+@use "sass:color";
+
+.product_ranges_section {
+  //   background: $lightGreyBlue;
+  padding: 60px 20px;
+
+  .section_title {
+    text-align: center;
+    color: $navy;
+    margin-bottom: 40px;
+    font-size: 32px;
+    font-weight: 800;
+  }
+
+  .slider_wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+
+    /* --- Hide Navigation Arrows --- */
+    .swiper-button-next,
+    .swiper-button-prev {
+      display: none !important;
+    }
+
+    /* --- Modern Pill-Shaped Pagination Dots (Static Flow) --- */
+    .swiper-pagination {
+      position: static; // Forces dots into document flow instead of absolute positioning
+      margin-top: 32px; // Creates natural space below the cards
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .swiper-pagination-bullet {
+      width: 10px;
+      height: 10px;
+      background: $navy;
+      opacity: 0.25;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      margin: 0 6px !important;
+
+      &-active {
+        opacity: 1;
+        background: $navy;
+        width: 28px;
+        border-radius: 8px;
+      }
+    }
+  }
+
+  .product_range_card {
+    background: $white;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba($navy, 0.05);
+    transition: 0.3s ease;
+    border: 1px solid transparent;
+
+    &:hover {
+      border-color: $gold;
+      box-shadow: 0 12px 30px rgba($navy, 0.1);
+
+      .img_mockup {
+        img {
+          transform: scale(1.05);
+        }
+      }
+    }
+
+    .img_mockup {
+      width: 100%;
+      aspect-ratio: 1000 / 234;
+      background: $gray_100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: scale(1);
+        transition: transform 0.4s ease;
+      }
+    }
+
+    .card_content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+
+      h3 {
+        color: $navy;
+        font-size: 20px;
+        margin-bottom: 16px;
+        font-weight: 800;
+      }
+
+      ul {
+        list-style: none;
+        flex-grow: 1;
+        margin-bottom: 24px;
+        padding: 0;
+
+        li {
+          color: $gray_600;
+          font-size: 14px;
+          padding: 8px 0;
+          border-bottom: 1px solid $gray_100;
+          display: flex;
+          align-items: center;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          &::before {
+            content: "•";
+            color: $gold;
+            display: inline-block;
+            width: 14px;
+            font-size: 18px;
+            line-height: 1;
+          }
+        }
+      }
+
+      .pricing_info {
+        color: $festiveRed;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 16px;
+        background: color.adjust($festiveRed, $alpha: -0.9);
+        padding: 10px 12px;
+        border-radius: 6px;
+        text-align: center;
+      }
+
+      .action_btn {
+        background: $navy;
+        color: $white;
+        text-align: center;
+        padding: 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s;
+
+        &:hover {
+          background: color.adjust($navy, $lightness: -5%);
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 575px) {
+    .product_range_card .card_content .action_btn {
+      padding: 14px 26px;
+      font-size: 14px;
+    }
+  }
+}

@@ -1,0 +1,1442 @@
+// src\components\pages\UserPanel\ProductDetailPage\productDetailPage.scss
+@use '../../../../styles/variable' as *;
+
+.modern_pdp_wrapper {
+    width: 100%;
+    background: $gray_50;
+    padding-bottom: 96px;
+    overflow-x: clip;
+
+    /* Top Breadcrumb & SKU Bar */
+    .pdp_top_strip {
+        background: $white;
+        border-bottom: 1px solid $gray_200;
+        padding: 14px 0;
+
+        .strip_inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pdp_breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+            color: $gray_500;
+
+            a {
+                font-weight: 600;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: $navy;
+                }
+            }
+
+            svg {
+                font-size: 9px;
+                color: $gray_400;
+            }
+
+            .current {
+                color: $navy;
+                font-weight: 700;
+            }
+        }
+
+        .top_meta_actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            .sku_badge {
+                padding: 5px 12px;
+                border-radius: 999px;
+                background: $lightGreyBlue;
+                font-size: 12px;
+                color: $gray_600;
+
+                strong {
+                    color: $navy;
+                    font-family: $font-heading;
+                }
+            }
+
+            .pdf_pill_btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                padding: 6px 13px;
+                border-radius: 999px;
+                border: 1px solid rgba($festiveRed, 0.28);
+                background: rgba($festiveRed, 0.06);
+                color: $festiveRed;
+                font-family: $font-heading;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $festiveRed;
+                    color: $white;
+                }
+            }
+        }
+    }
+
+    .pdp_main_container {
+        padding-top: 36px;
+    }
+
+    /* 4-Area Grid:
+       Desktop (>1024px): Left = gallery + tabs | Right = heading + steps
+       Mobile (<=1024px): gallery -> heading -> tabs -> steps */
+    .pdp_studio_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas:
+            "gallery heading"
+            "gallery steps"
+            "tabs    steps";
+        column-gap: 36px;
+        row-gap: 20px;
+        align-items: start;
+    }
+
+    /* AREA 1: Studio Product Gallery (Height-Constrained Scrollable Rail) */
+    .studio_gallery_card {
+        grid-area: gallery;
+        min-width: 0;
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: 0 18px 40px -24px rgba($navy, 0.12);
+
+        .gallery_split {
+            display: grid;
+            grid-template-columns: 82px minmax(0, 1fr);
+            gap: 16px;
+            align-items: stretch;
+
+            &.single_image {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .thumb_rail_shell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            height: 460px;
+            max-height: 460px;
+            min-height: 0;
+            overflow: hidden;
+
+            .rail_scroll_btn {
+                width: 100%;
+                height: 26px;
+                flex-shrink: 0;
+                border-radius: 8px;
+                border: 1px solid $gray_200;
+                background: $gray_50;
+                color: $navy;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                }
+            }
+        }
+
+        .vertical_thumb_rail {
+            flex: 1 1 0;
+            min-height: 0;
+            width: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 2px;
+
+            &::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: $gray_300;
+                border-radius: 999px;
+            }
+
+            .rail_thumb {
+                width: 100%;
+                height: 76px;
+                flex-shrink: 0;
+                padding: 4px;
+                border-radius: 12px;
+                border: 2px solid $gray_200;
+                background: $white;
+                cursor: pointer;
+                overflow: hidden;
+                transition: border-color 0.2s ease, background 0.2s ease;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                    border-radius: 7px;
+                }
+
+                &:hover {
+                    border-color: rgba($navy, 0.45);
+                }
+
+                &.active {
+                    border-color: $navy;
+                    background: $lightGreyBlue;
+                }
+            }
+        }
+
+        .stage_canvas {
+            position: relative;
+            width: 100%;
+            height: 460px;
+            border-radius: 18px;
+            background: $gray_50;
+            border: 1px solid $gray_100;
+            padding: 18px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                transition: transform 0.45s ease;
+            }
+
+            &:hover img {
+                transform: scale(1.03);
+            }
+
+            .stage_nav_arrow {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                border: 1px solid $gray_200;
+                background: rgba($white, 0.92);
+                backdrop-filter: blur(6px);
+                color: $navy;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 13px;
+                cursor: pointer;
+                box-shadow: 0 6px 16px rgba($navy, 0.12);
+                transition: all 0.2s ease;
+                z-index: 3;
+
+                &.prev {
+                    left: 12px;
+                }
+
+                &.next {
+                    right: 12px;
+                }
+
+                &:hover {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                }
+            }
+
+            .stage_dots {
+                position: absolute;
+                bottom: 14px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                padding: 6px 12px;
+                border-radius: 999px;
+                background: rgba($white, 0.9);
+                border: 1px solid $gray_200;
+                backdrop-filter: blur(8px);
+                z-index: 3;
+
+                .dot {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 999px;
+                    border: none;
+                    background: $gray_300;
+                    cursor: pointer;
+                    transition: all 0.22s ease;
+
+                    &.active {
+                        width: 20px;
+                        background: $navy;
+                    }
+                }
+            }
+
+            .stage_counter_pill {
+                position: absolute;
+                bottom: 14px;
+                right: 14px;
+                z-index: 3;
+                padding: 5px 12px;
+                border-radius: 999px;
+                background: rgba($navy, 0.86);
+                color: $white;
+                font-family: $font-heading;
+                font-size: 11.5px;
+                font-weight: 700;
+                letter-spacing: 0.4px;
+            }
+        }
+
+        .gallery_footer_bar {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid $gray_100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            .rating_box {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+
+                .stars {
+                    display: inline-flex;
+                    gap: 3px;
+                    color: $gray_300;
+                    font-size: 13px;
+
+                    .filled {
+                        color: $gold;
+                    }
+                }
+
+                .review_trigger {
+                    border: none;
+                    background: transparent;
+                    font-size: 12.5px;
+                    font-weight: 600;
+                    color: $gray_500;
+                    text-decoration: underline;
+                    cursor: pointer;
+                    text-align: left;
+
+                    &:hover {
+                        color: $navy;
+                    }
+                }
+            }
+
+            .share_cluster {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+
+                span {
+                    font-family: $font-heading;
+                    font-size: 11px;
+                    font-weight: 800;
+                    letter-spacing: 0.7px;
+                    color: $gray_400;
+                }
+
+                .share_btn {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 50%;
+                    border: 1px solid $gray_200;
+                    background: $gray_50;
+                    color: $navy;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 13px;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        background: $navy;
+                        border-color: $navy;
+                        color: $white;
+                        transform: translateY(-2px);
+                    }
+
+                    &.whatsapp_btn:hover {
+                        background: $deepGreen;
+                        border-color: $deepGreen;
+                        color: $white;
+                    }
+
+                    &.copied {
+                        background: $deepGreen;
+                        border-color: $deepGreen;
+                        color: $white;
+                    }
+                }
+            }
+        }
+    }
+
+    /* AREA 2: Product Heading Block */
+    .product_heading_block {
+        grid-area: heading;
+        min-width: 0;
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 22px;
+        padding: 24px 26px;
+
+        .subcat_kicker {
+            display: inline-block;
+            font-family: $font-heading;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: $deepGreen;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-size: clamp(22px, 2.7vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            color: $navy;
+            margin-bottom: 10px;
+        }
+
+        .short_features_copy {
+            font-size: 14px;
+            line-height: 1.7;
+            color: $gray_600;
+        }
+    }
+
+    /* AREA 3: Tabbed Specifications / Overview / Tags Card */
+    .details_tabs_card {
+        grid-area: tabs;
+        min-width: 0;
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 24px;
+        padding: 24px;
+
+        .tabs_nav_bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid $gray_200;
+            margin-bottom: 20px;
+
+            .tab_pill {
+                padding: 9px 16px;
+                border-radius: 999px;
+                border: 1px solid $gray_200;
+                background: $gray_50;
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                color: $navy;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $lightGreyBlue;
+                }
+
+                &.active {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                }
+            }
+        }
+
+        .modern_specs_grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+
+            .spec_tile {
+                min-width: 0;
+                padding: 13px 16px;
+                border-radius: 12px;
+                background: $gray_50;
+                border: 1px solid $gray_100;
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+
+                &.full_span {
+                    grid-column: 1 / -1;
+                }
+
+                .spec_lbl {
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.6px;
+                    color: $gray_400;
+                }
+
+                .spec_val {
+                    font-family: $font-heading;
+                    font-size: 13.5px;
+                    font-weight: 700;
+                    color: $navy;
+                    line-height: 1.55;
+                    overflow-wrap: break-word;
+                }
+            }
+        }
+
+        .overview_rich_text {
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: $gray_700;
+        }
+
+        .modern_tags_cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            .tag_chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 7px 13px;
+                border-radius: 999px;
+                background: $gray_50;
+                border: 1px solid $gray_200;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: $navy;
+                transition: all 0.2s ease;
+
+                small {
+                    color: $gray_400;
+                }
+
+                &:hover {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+
+                    small {
+                        color: rgba($white, 0.78);
+                    }
+                }
+            }
+        }
+    }
+
+    /* AREA 4: Guided 3-Step Wholesale Configurator & Order Dock */
+    .pdp_config_steps_wrap {
+        grid-area: steps;
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+    }
+
+    .config_step_card {
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 22px;
+        padding: 22px 24px;
+
+        .step_header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+
+            .step_badge {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                background: $lightGreyBlue;
+                color: $navy;
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 800;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            h3 {
+                font-size: 16px;
+                font-weight: 800;
+                color: $navy;
+                margin-bottom: 3px;
+            }
+
+            small {
+                font-size: 12.5px;
+                color: $gray_500;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+
+                strong {
+                    color: $navy;
+                }
+            }
+        }
+
+        .field_mini_label {
+            display: block;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            color: $gray_500;
+            margin-bottom: 8px;
+        }
+
+        /* Step 01: Soft Active Tier Cell */
+        .price_tiers_row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+
+            .tier_cell {
+                position: relative;
+                padding: 15px 10px 12px;
+                border-radius: 14px;
+                border: 1.5px solid $gray_200;
+                background: $gray_50;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2px;
+                min-width: 0;
+                cursor: pointer;
+                transition: all 0.22s ease;
+
+                .tier_active_tag {
+                    position: absolute;
+                    top: -9px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    padding: 2px 8px;
+                    border-radius: 999px;
+                    background: $deepGreen;
+                    color: $white;
+                    font-family: $font-heading;
+                    font-size: 9.5px;
+                    font-weight: 800;
+                    letter-spacing: 0.4px;
+                    text-transform: uppercase;
+                    white-space: nowrap;
+                }
+
+                .tier_qty {
+                    font-size: 12px;
+                    font-weight: 700;
+                    color: $gray_500;
+                    white-space: nowrap;
+                }
+
+                .tier_price {
+                    font-family: $font-heading;
+                    font-size: 19px;
+                    font-weight: 800;
+                    color: $navy;
+                    white-space: nowrap;
+                }
+
+                small {
+                    font-size: 11px;
+                    color: $gray_400;
+                }
+
+                &:hover {
+                    border-color: rgba($navy, 0.45);
+                    background: $lightGreyBlue;
+                }
+
+                &.active {
+                    background: $lightGreyBlue;
+                    border-color: rgba($navy, 0.45);
+                    box-shadow: 0 6px 14px -8px rgba($navy, 0.16);
+
+                    .tier_qty {
+                        color: $deepGreen;
+                    }
+                }
+            }
+        }
+
+        .sample_strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: $gray_50;
+            border: 1px solid $gray_200;
+
+            .sample_text {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                .sample_title {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-family: $font-heading;
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: $navy;
+
+                    svg {
+                        color: $deepGreen;
+                    }
+                }
+
+                .sample_sub {
+                    font-size: 12px;
+                    color: $gray_500;
+                }
+            }
+
+            .sample_btn {
+                padding: 7px 14px;
+                border-radius: 9px;
+                border: 1px solid $navy;
+                background: $white;
+                color: $navy;
+                font-family: $font-heading;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $navy;
+                    color: $white;
+                }
+            }
+        }
+
+        /* Step 02: Colour & Redesigned Size Input Cards */
+        .colour_selector_split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+            align-items: end;
+            margin-bottom: 20px;
+
+            .swatches_row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+
+                .swatch_dot_btn {
+                    width: 32px;
+                    height: 32px;
+                    padding: 3px;
+                    border-radius: 50%;
+                    border: 2px solid $gray_200;
+                    background: $white;
+                    cursor: pointer;
+                    transition: transform 0.2s ease, border-color 0.2s ease;
+
+                    span {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 50%;
+                        border: 1px solid rgba($black, 0.14);
+                    }
+
+                    &:hover {
+                        transform: scale(1.08);
+                    }
+
+                    &.active {
+                        border-color: $navy;
+                    }
+                }
+            }
+        }
+
+        .sizes_section {
+            .sizes_head_row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                margin-bottom: 10px;
+
+                .field_mini_label {
+                    margin-bottom: 0;
+                }
+
+                .sizes_total_badge {
+                    padding: 3px 10px;
+                    border-radius: 999px;
+                    background: $lightGreyBlue;
+                    font-size: 12px;
+                    color: $gray_600;
+
+                    strong {
+                        color: $navy;
+                        font-family: $font-heading;
+                    }
+                }
+            }
+        }
+
+        .sizes_matrix_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+            gap: 10px;
+
+            .size_cell {
+                border: 1.5px solid $gray_200;
+                border-radius: 12px;
+                padding: 8px;
+                background: $gray_50;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+
+                .sz_lbl_row {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 4px;
+                    padding: 0 2px;
+
+                    .sz_lbl {
+                        font-family: $font-heading;
+                        font-size: 13px;
+                        font-weight: 800;
+                        color: $navy;
+                    }
+
+                    .sz_hint {
+                        font-size: 10px;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+                        color: $gray_400;
+                    }
+                }
+
+                .size_input_control {
+                    display: flex;
+                    align-items: center;
+                    height: 36px;
+                    border-radius: 8px;
+                    border: 1.5px solid $gray_300;
+                    background: $white;
+                    overflow: hidden;
+                    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+                    &:focus-within {
+                        border-color: $navy;
+                        box-shadow: 0 0 0 3px rgba($navy, 0.12);
+                    }
+
+                    .step_btn {
+                        width: 26px;
+                        height: 100%;
+                        flex-shrink: 0;
+                        border: none;
+                        background: $gray_50;
+                        color: $navy;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 9px;
+                        cursor: pointer;
+                        transition: background 0.18s ease, color 0.18s ease;
+
+                        &:hover:not(:disabled) {
+                            background: $navy;
+                            color: $white;
+                        }
+
+                        &:disabled {
+                            opacity: 0.35;
+                            cursor: not-allowed;
+                        }
+                    }
+
+                    input {
+                        flex: 1;
+                        width: 100%;
+                        min-width: 0;
+                        height: 100%;
+                        border: none;
+                        border-left: 1px solid $gray_200;
+                        border-right: 1px solid $gray_200;
+                        outline: none;
+                        text-align: center;
+                        font-family: $font-heading;
+                        font-size: 13.5px;
+                        font-weight: 700;
+                        color: $navy;
+                        background: $white;
+
+                        &::-webkit-outer-spin-button,
+                        &::-webkit-inner-spin-button {
+                            -webkit-appearance: none;
+                            margin: 0;
+                        }
+
+                        -moz-appearance: textfield;
+                    }
+                }
+
+                &.has_qty {
+                    border-color: $navy;
+                    background: $lightGreyBlue;
+
+                    .sz_lbl_row .sz_hint {
+                        color: $deepGreen;
+                    }
+
+                    .size_input_control {
+                        border-color: rgba($navy, 0.55);
+                    }
+                }
+            }
+        }
+
+        /* Step 03: Decoration & Artwork */
+        .decoration_pills_grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 18px;
+
+            .dec_pill_btn {
+                padding: 10px 12px;
+                border-radius: 10px;
+                border: 1.5px solid $gray_200;
+                background: $gray_50;
+                color: $navy;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                font-family: $font-heading;
+                font-size: 12px;
+                font-weight: 700;
+                text-align: left;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                small {
+                    font-size: 11px;
+                    color: $gray_500;
+                    flex-shrink: 0;
+                }
+
+                &:hover {
+                    background: $lightGreyBlue;
+                }
+
+                &.active {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+
+                    small {
+                        color: rgba($white, 0.82);
+                    }
+                }
+            }
+        }
+
+        .artwork_upload_block {
+            .artwork_note {
+                margin-top: 12px;
+                font-size: 12px;
+                line-height: 1.65;
+                color: $gray_500;
+                overflow-wrap: break-word;
+
+                a {
+                    color: $navy;
+                    font-weight: 600;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+
+    /* Sticky Order Summary & Cart Dock */
+    .sticky_order_dock {
+        position: sticky;
+        bottom: 16px;
+        z-index: 40;
+        background: rgba($white, 0.96);
+        backdrop-filter: blur(16px);
+        border: 1.5px solid rgba($navy, 0.16);
+        border-radius: 22px;
+        padding: 18px 22px;
+        box-shadow: 0 22px 48px -16px rgba($navy, 0.2);
+
+        .dock_top_meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid $gray_200;
+            margin-bottom: 12px;
+
+            .decoration_reset_tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                border: none;
+                background: transparent;
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                color: $navy;
+                cursor: pointer;
+
+                svg {
+                    font-size: 11px;
+                    color: $gray_500;
+                }
+            }
+
+            .est_total_text {
+                font-size: 12.5px;
+                color: $gray_600;
+
+                strong {
+                    color: $deepGreen;
+                }
+            }
+        }
+
+        .dock_bottom_row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+
+            .gst_price_block {
+                display: flex;
+                flex-direction: column;
+                line-height: 1.15;
+
+                span {
+                    font-size: 11.5px;
+                    font-weight: 700;
+                    color: $gray_500;
+                }
+
+                strong {
+                    font-family: $font-heading;
+                    font-size: 26px;
+                    font-weight: 800;
+                    color: $navy;
+                }
+            }
+
+            .dock_buttons {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex: 1;
+                max-width: 310px;
+
+                .cart_cta_btn {
+                    flex: 1;
+                }
+
+                .enquire_icon_btn {
+                    width: 46px;
+                    height: 46px;
+                    flex-shrink: 0;
+                    border-radius: 10px;
+                    border: 1.5px solid $navy;
+                    background: $white;
+                    color: $navy;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 16px;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        background: $navy;
+                        color: $white;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (min-width: 1440px) {
+        .pdp_studio_grid {
+            column-gap: 48px;
+        }
+    }
+
+    @media (max-width: 1199px) {
+        .pdp_studio_grid {
+            column-gap: 28px;
+        }
+
+        .studio_gallery_card {
+            .gallery_split {
+                grid-template-columns: 70px minmax(0, 1fr);
+            }
+
+            .thumb_rail_shell,
+            .stage_canvas {
+                height: 420px;
+                max-height: 420px;
+            }
+
+            .vertical_thumb_rail .rail_thumb {
+                height: 66px;
+            }
+        }
+    }
+
+    /* <= 1024px: Gallery -> Heading -> Specs Tabs -> Steps & Order Dock */
+    @media (max-width: 1024px) {
+        .pdp_studio_grid {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto;
+            grid-template-areas:
+                "gallery"
+                "heading"
+                "tabs"
+                "steps";
+            gap: 20px;
+        }
+
+        .sticky_order_dock {
+            position: static;
+        }
+    }
+
+    @media (max-width: 767px) {
+        padding-bottom: 68px;
+
+        .pdp_main_container {
+            padding-top: 24px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .studio_gallery_card {
+            padding: 16px;
+
+            .gallery_split {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .thumb_rail_shell {
+                order: 2;
+                height: auto;
+                max-height: none;
+                flex-direction: row;
+
+                .rail_scroll_btn {
+                    display: none;
+                }
+            }
+
+            .vertical_thumb_rail {
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding-right: 0;
+                padding-bottom: 4px;
+
+                .rail_thumb {
+                    width: 64px;
+                    height: 64px;
+                }
+            }
+
+            .stage_canvas {
+                height: 320px;
+                max-height: 320px;
+                padding: 12px;
+
+                .stage_nav_arrow {
+                    width: 32px;
+                    height: 32px;
+                    font-size: 11.5px;
+                }
+            }
+        }
+
+        .details_tabs_card {
+            padding: 18px;
+
+            .modern_specs_grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .config_step_card {
+            padding: 18px 16px;
+
+            .colour_selector_split {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .decoration_pills_grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .sticky_order_dock .dock_bottom_row {
+            flex-direction: column;
+            align-items: stretch;
+
+            .dock_buttons {
+                max-width: 100%;
+            }
+        }
+    }
+
+    @media (max-width: 575px) {
+        .product_heading_block {
+            padding: 18px 16px;
+            border-radius: 18px;
+        }
+
+        .config_step_card {
+            .price_tiers_row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+
+                .tier_cell {
+                    padding: 13px 8px 10px;
+                    border-radius: 12px;
+
+                    .tier_price {
+                        font-size: 16px;
+                    }
+                }
+            }
+
+            .sizes_matrix_grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        padding-bottom: 48px;
+
+        .pdp_top_strip {
+            padding: 10px 0;
+
+            .pdp_breadcrumb {
+                font-size: 11.5px;
+            }
+        }
+
+        .studio_gallery_card,
+        .details_tabs_card,
+        .product_heading_block,
+        .config_step_card,
+        .sticky_order_dock {
+            padding: 14px 12px;
+            border-radius: 16px;
+        }
+
+        .details_tabs_card .tabs_nav_bar .tab_pill {
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .config_step_card {
+            .step_header {
+                gap: 10px;
+
+                h3 {
+                    font-size: 14.5px;
+                }
+            }
+
+            .sample_strip .sample_btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        .sticky_order_dock .dock_bottom_row .gst_price_block strong {
+            font-size: 22px;
+        }
+    }
+
+    @media (max-width: 280px) {
+        .sticky_order_dock .dock_bottom_row .dock_buttons {
+            flex-direction: column;
+            align-items: stretch;
+
+            .enquire_icon_btn {
+                width: 100%;
+                height: 40px;
+            }
+        }
+
+        .config_step_card {
+
+            .price_tiers_row,
+            .sizes_matrix_grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    }
+}
+
+/* Modal Form Styles */
+.pdp_modal_form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .modal_info_strip {
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: $lightGreyBlue;
+        color: $navy;
+        font-size: 13px;
+    }
+
+    .form_two_col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+
+        @media (max-width: 575px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .rating_picker {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        color: $navy;
+
+        .picker_stars {
+            display: inline-flex;
+            gap: 6px;
+
+            button {
+                border: none;
+                background: transparent;
+                font-size: 20px;
+                color: $gray_300;
+                cursor: pointer;
+
+                .active {
+                    color: $gold;
+                }
+            }
+        }
+    }
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        span {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: $navy;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1.5px solid $gray_200;
+            font-size: 14px;
+            color: $navy;
+            outline: none;
+
+            &:focus {
+                border-color: $navy;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+
+        label input,
+        label textarea {
+            padding: 8px 10px;
+            font-size: 13px;
+        }
+    }
+};

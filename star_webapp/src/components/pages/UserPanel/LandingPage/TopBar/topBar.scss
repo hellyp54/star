@@ -1,0 +1,71 @@
+// src\components\pages\UserPanel\LandingPage\TopBar\topBar.scss
+@use "../../../../../styles/variable" as *;
+
+.top_bar_section {
+  background-color: $festiveRed;
+  color: $white;
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 4px rgba($black, 0.1);
+
+  .marquee_wrapper {
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+    display: flex;
+
+    /* THIS PAUSES THE SCROLL ON HOVER */
+    &:hover .marquee_track {
+      animation-play-state: paused;
+    }
+  }
+
+  .marquee_track {
+    display: flex;
+    width: max-content;
+    /* Move continuously for 20 seconds. Adjust time to change speed */
+    animation: marqueeScroll 20s linear infinite;
+  }
+
+  .marquee_content {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .marquee_item {
+    margin-right: 100px;
+    /* Space between sentences */
+  }
+
+  a {
+    color: $white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $gold;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    font-size: 12px;
+    padding: 6px 0;
+
+    .marquee_item {
+      margin-right: 40px;
+    }
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}

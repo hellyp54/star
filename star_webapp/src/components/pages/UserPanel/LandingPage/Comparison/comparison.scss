@@ -1,0 +1,96 @@
+// src\components\pages\UserPanel\LandingPage\Comparison\comparison.scss
+@use "../../../../../styles/variable" as *;
+@use "sass:color";
+
+.comparison_section {
+  background: url("/public/assets/images/white_.jpg");
+  background-size: cover;
+  background-position: top;
+  //   background: linear-gradient(180deg, $lightGreyBlue 0%, $white 100%);
+
+  .table_wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    background: $white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba($navy, 0.08);
+    border: 1px solid $gray_200;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+
+      th,
+      td {
+        padding: 24px;
+        border-bottom: 1px solid $gray_100;
+      }
+
+      th {
+        background: $navy;
+        color: $white;
+        font-weight: 800;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .star_col {
+        text-align: center;
+        background: color.adjust($lightGreyBlue, $lightness: 2%);
+        border-left: 2px solid $gold;
+        border-right: 2px solid $gold;
+      }
+
+      th.star_col {
+        background: color.adjust($navy, $lightness: 5%);
+        color: $gold;
+        border-top: 2px solid $gold;
+      }
+
+      .highlight {
+        color: $deepGreen;
+        font-weight: 800;
+        font-size: 18px;
+
+        &::before {
+          content: "✔ ";
+          font-size: 14px;
+        }
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+
+        &.star_col {
+          border-bottom: 2px solid $gold;
+        }
+      }
+
+      td:first-child {
+        font-weight: 700;
+        color: $navy;
+      }
+
+      td:last-child {
+        color: $gray_500;
+      }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .table_wrap table {
+      th,
+      td {
+        padding: 16px 12px;
+        font-size: 14px;
+      }
+
+      .highlight {
+        font-size: 16px;
+      }
+    }
+  }
+}

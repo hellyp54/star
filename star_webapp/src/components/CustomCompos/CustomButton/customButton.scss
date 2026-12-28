@@ -1,0 +1,380 @@
+// src\components\CustomCompos\CustomButton\customButton.scss
+@use '../../../styles/variable' as *;
+@use 'sass:color';
+
+.custom_button {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 100%;
+    font-family: $font-heading;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+    outline: none;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    border-radius: 10px;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+
+    &:focus-visible {
+        box-shadow: 0 0 0 4px rgba($gold, 0.35);
+    }
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .content_wrapper {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        z-index: 2;
+        min-width: 0;
+
+        .title {
+            overflow-wrap: anywhere;
+        }
+
+        .icon_left,
+        .icon_right {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            font-size: 1.05em;
+            transition: transform 0.25s ease;
+        }
+    }
+
+    &:hover .content_wrapper .icon_right {
+        transform: translateX(3px);
+    }
+
+    .shine_effect {
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 55%;
+        height: 100%;
+        background: linear-gradient(90deg,
+                rgba($white, 0) 0%,
+                rgba($white, 0.28) 50%,
+                rgba($white, 0) 100%);
+        transform: skewX(-24deg);
+        z-index: 1;
+        transition: left 0.5s ease;
+        pointer-events: none;
+    }
+
+    &:hover .shine_effect {
+        left: 190%;
+        transition: left 0.7s ease-in-out;
+    }
+
+    .spinner_wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+
+        .spinner {
+            display: block;
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba($white, 0.3);
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+        }
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------------- FILLED VARIANTS ---------------- */
+.btn_brand_100_filled,
+.btn_navy_filled {
+    background: linear-gradient(135deg, $navy 0%, color.adjust($navy, $lightness: 7%) 100%);
+    color: $white;
+    border: 1px solid $navy;
+    box-shadow: 0 6px 16px rgba($navy, 0.24);
+
+    &:hover {
+        background: $brand_deep;
+        border-color: $brand_deep;
+        box-shadow: 0 10px 24px rgba($navy, 0.34);
+    }
+}
+
+.btn_brand_200_filled,
+.btn_green_filled {
+    background: $deepGreen;
+    color: $white;
+    border: 1px solid $deepGreen;
+    box-shadow: 0 6px 16px rgba($deepGreen, 0.24);
+
+    &:hover {
+        background: color.adjust($deepGreen, $lightness: -5%);
+        border-color: color.adjust($deepGreen, $lightness: -5%);
+        box-shadow: 0 10px 22px rgba($deepGreen, 0.34);
+    }
+}
+
+.btn_yellow_filled,
+.btn_gold_filled {
+    background: linear-gradient(135deg, $gold 0%, color.adjust($gold, $lightness: 6%) 100%);
+    color: $navy;
+    border: 1px solid $gold;
+    box-shadow: 0 6px 18px rgba($gold, 0.3);
+
+    .shine_effect {
+        background: linear-gradient(90deg,
+                rgba($white, 0) 0%,
+                rgba($white, 0.45) 50%,
+                rgba($white, 0) 100%);
+    }
+
+    &:hover {
+        background: color.adjust($gold, $lightness: -5%);
+        border-color: color.adjust($gold, $lightness: -5%);
+        box-shadow: 0 10px 24px rgba($gold, 0.4);
+    }
+}
+
+.btn_dark_filled {
+    background: $brand_deep;
+    color: $white;
+    border: 1px solid $brand_deep;
+    box-shadow: 0 6px 16px rgba($brand_deep, 0.24);
+
+    .shine_effect {
+        background: linear-gradient(90deg,
+                rgba($white, 0) 0%,
+                rgba($white, 0.16) 50%,
+                rgba($white, 0) 100%);
+    }
+
+    &:hover {
+        background: $navy;
+        border-color: $navy;
+        box-shadow: 0 10px 22px rgba($brand_deep, 0.32);
+    }
+}
+
+.btn_gray_filled {
+    background: $gray_600;
+    color: $white;
+    border: 1px solid $gray_600;
+    box-shadow: 0 4px 12px rgba($gray_600, 0.2);
+
+    &:hover {
+        background: $gray_700;
+        border-color: $gray_700;
+        box-shadow: 0 8px 18px rgba($gray_700, 0.26);
+    }
+}
+
+.btn_danger_filled {
+    background: $festiveRed;
+    color: $white;
+    border: 1px solid $festiveRed;
+    box-shadow: 0 6px 16px rgba($festiveRed, 0.24);
+
+    &:hover {
+        background: color.adjust($festiveRed, $lightness: -6%);
+        border-color: color.adjust($festiveRed, $lightness: -6%);
+        box-shadow: 0 10px 22px rgba($festiveRed, 0.34);
+    }
+}
+
+/* ---------------- OUTLINED & SOFT VARIANTS ---------------- */
+.btn_brand_100_outline,
+.btn_navy_outline {
+    background: transparent;
+    color: $navy;
+    border: 1.5px solid $navy;
+
+    .shine_effect {
+        background: linear-gradient(90deg,
+                rgba($navy, 0) 0%,
+                rgba($navy, 0.12) 50%,
+                rgba($navy, 0) 100%);
+    }
+
+    &:hover {
+        background: $navy;
+        color: $white;
+        box-shadow: 0 8px 18px rgba($navy, 0.22);
+    }
+}
+
+.btn_yellow_outline,
+.btn_gold_outline {
+    background: rgba($gold, 0.06);
+    color: $gold;
+    border: 1.5px solid rgba($gold, 0.78);
+
+    .shine_effect {
+        background: linear-gradient(90deg,
+                rgba($gold, 0) 0%,
+                rgba($gold, 0.2) 50%,
+                rgba($gold, 0) 100%);
+    }
+
+    &:hover {
+        background: $gold;
+        border-color: $gold;
+        color: $navy;
+        box-shadow: 0 8px 20px rgba($gold, 0.32);
+    }
+}
+
+.btn_danger_soft {
+    background: rgba($festiveRed, 0.08);
+    color: $festiveRed;
+    border: 1px solid rgba($festiveRed, 0.22);
+
+    &:hover {
+        background: rgba($festiveRed, 0.14);
+        border-color: rgba($festiveRed, 0.4);
+        box-shadow: 0 6px 14px rgba($festiveRed, 0.15);
+    }
+}
+
+.btn_danger_text {
+    background: transparent;
+    color: $festiveRed;
+    border: 1px solid transparent;
+    padding: 5px 10px;
+
+    .shine_effect {
+        display: none;
+    }
+
+    &:hover {
+        background: rgba($festiveRed, 0.08);
+    }
+}
+
+.btn_white_outline {
+    background: $white;
+    color: $navy;
+    border: 1.5px solid $gray_200;
+    box-shadow: 0 2px 6px rgba($navy, 0.04);
+
+    &:hover {
+        border-color: $navy;
+        color: $navy;
+        background: $gold_soft;
+        box-shadow: 0 6px 16px rgba($navy, 0.1);
+    }
+}
+
+/* ---------------- SIZE VARIATIONS ---------------- */
+.size_xs {
+    padding: 6px 14px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+.size_sm {
+    padding: 9px 18px;
+    font-size: 13.5px;
+    border-radius: 9px;
+}
+
+.size_md {
+    padding: 12px 24px;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+.size_lg {
+    padding: 15px 30px;
+    font-size: 16.5px;
+    border-radius: 12px;
+}
+
+.size_xl {
+    padding: 18px 36px;
+    font-size: 18px;
+    border-radius: 14px;
+}
+
+.btn_w_100 {
+    width: 100%;
+}
+
+.size_icon {
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+}
+
+/* ---------------- RESPONSIVE SCALING ---------------- */
+@media screen and (max-width: 768px) {
+    .size_xs {
+        padding: 5px 12px;
+        font-size: 11.5px;
+    }
+
+    .size_sm {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .size_md {
+        padding: 11px 20px;
+        font-size: 14px;
+    }
+
+    .size_lg {
+        padding: 13px 24px;
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .custom_button.btn_mobile_full {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .size_sm {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .size_md {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .size_lg {
+        padding: 11px 16px;
+        font-size: 13.5px;
+    }
+}
+
+@media screen and (max-width: 280px) {
+    .custom_button .content_wrapper {
+        gap: 5px;
+    }
+
+    .size_md {
+        padding: 9px 12px;
+        font-size: 12.5px;
+    }
+}

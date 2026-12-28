@@ -1,0 +1,387 @@
+// src\components\pages\AdminPanel\ArtworkProofsManagement\artworkProofsManagement.scss
+@use '../../../../styles/variable' as *;
+
+.artwork_proofs_page {
+    width: 100%;
+    min-width: 0;
+
+    .crud_top_bar {
+        align-items: center;
+        gap: 16px 28px;
+
+        .crud_heading_col {
+            flex: 1 1 320px;
+            max-width: 720px;
+        }
+    }
+
+    .artp_stack_cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .artp_prod_cell {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 0;
+
+        .artp_thumb_placeholder {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: $lightGreyBlue;
+            border: 1px solid $gray_200;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+
+            .art_ic_pdf {
+                color: $festiveRed;
+            }
+
+            .art_ic_vec,
+            .art_ic_img {
+                color: $deepGreen;
+            }
+        }
+    }
+
+    .artp_primary_txt {
+        font-family: $font-heading;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: $navy;
+        line-height: 1.35;
+    }
+
+    .artp_dim_txt {
+        font-family: $font-heading;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: $navy;
+    }
+
+    .artp_sub_meta {
+        font-size: 11.5px;
+        color: $gray_500;
+        overflow-wrap: break-word;
+
+        strong {
+            color: $navy;
+        }
+    }
+}
+
+/* Shared ID + Version Row */
+.artp_id_row {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+/* =========================================================================
+   VIEW MODAL STYLES (Portaled inside CustomModal)
+   ========================================================================= */
+.artp_view_stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .artp_view_sub {
+        font-family: $font-family;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: $gray_500;
+    }
+}
+
+.artp_contact_link {
+    color: $navy;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.18s ease;
+
+    &:hover {
+        color: $deepGreen;
+    }
+}
+
+.artp_inline_ico {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.45;
+
+    svg {
+        margin-top: 3px;
+        color: $deepGreen;
+        font-size: 12.5px;
+        flex-shrink: 0;
+    }
+}
+
+.artp_note_para {
+    margin: 0;
+    font-family: $font-family;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: $gray_700;
+    white-space: pre-line;
+}
+
+.artp_muted_txt {
+    font-family: $font-family;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-style: italic;
+    color: $gray_400;
+}
+
+.artp_files_list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .artp_file_bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: $white;
+        border: 1px solid $gray_200;
+
+        .artp_file_info {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-width: 0;
+
+            .artp_file_thumb {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                object-fit: cover;
+                border: 1px solid $gray_200;
+                flex-shrink: 0;
+            }
+
+            .artp_file_ico_box {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                background: $gray_50;
+                border: 1px solid $gray_200;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                flex-shrink: 0;
+
+                .art_ic_pdf {
+                    color: $festiveRed;
+                }
+
+                .art_ic_vec,
+                .art_ic_img {
+                    color: $deepGreen;
+                }
+            }
+
+            .artp_file_name {
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                color: $navy;
+                overflow-wrap: anywhere;
+            }
+        }
+
+        .artp_file_actions {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+
+            .artp_file_btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 6px 11px;
+                border-radius: 8px;
+                font-family: $font-heading;
+                font-size: 11.5px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.18s ease;
+
+                svg {
+                    font-size: 11px;
+                }
+
+                &.preview_btn {
+                    border: 1px solid rgba($navy, 0.3);
+                    background: $white;
+                    color: $navy;
+
+                    &:hover {
+                        background: $navy;
+                        border-color: $navy;
+                        color: $white;
+                    }
+                }
+
+                &.download_btn {
+                    border: 1px solid $deepGreen;
+                    background: $deepGreen;
+                    color: $white;
+
+                    &:hover:not(:disabled) {
+                        background: $navy;
+                        border-color: $navy;
+                    }
+
+                    &:disabled {
+                        opacity: 0.6;
+                        cursor: not-allowed;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* =========================================================================
+   PREVIEW & DOWNLOAD MODAL (Portaled inside CustomModal)
+   ========================================================================= */
+.artp_preview_modal {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .artp_preview_meta_bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: $gray_50;
+        border: 1px solid $gray_200;
+    }
+
+    .artp_preview_canvas {
+        width: 100%;
+        min-height: 240px;
+        max-height: 460px;
+        padding: 18px;
+        border-radius: 14px;
+        border: 1px solid $gray_200;
+        background:
+            repeating-conic-gradient($gray_100 0% 25%, $white 0% 50%) 50% / 18px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        img {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 28px -12px rgba($navy, 0.25);
+        }
+    }
+
+    .artp_preview_pdf_frame {
+        width: 100%;
+        height: 440px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid $gray_200;
+        background: $gray_50;
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    }
+
+    .artp_preview_vector_box {
+        padding: 36px 24px;
+        border-radius: 14px;
+        background: $lightGreyBlue;
+        border: 1.5px dashed rgba($navy, 0.28);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        .vec_big_icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: $white;
+            border: 1px solid $gray_200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: $navy;
+        }
+
+        strong {
+            font-family: $font-heading;
+            font-size: 15px;
+            font-weight: 800;
+            color: $navy;
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            max-width: 420px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: $gray_600;
+            margin: 0;
+        }
+    }
+}
+
+.artp_open_tab_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid $gray_300;
+    background: $white;
+    color: $navy;
+    font-family: $font-heading;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.18s ease;
+
+    svg {
+        font-size: 11px;
+        color: $deepGreen;
+    }
+
+    &:hover {
+        background: $lightGreyBlue;
+        border-color: $navy;
+    }
+}

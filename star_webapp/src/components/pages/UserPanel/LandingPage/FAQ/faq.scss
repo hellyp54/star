@@ -1,0 +1,96 @@
+// src\components\pages\UserPanel\LandingPage\FAQ\faq.scss
+@use '../../../../../styles/variable' as *;
+@use 'sass:color';
+
+.faq_section {
+    background: $white;
+    padding: 60px 20px;
+
+    .section_title {
+        text-align: center;
+        color: $navy;
+        margin-bottom: 40px;
+        font-size: 32px;
+        font-weight: 800;
+    }
+
+    .faq_grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        max-width: 1000px;
+        margin: 0 auto;
+
+        .faq_item {
+            border-bottom: 1px solid $gray_200;
+            color: $navy;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: $white;
+            overflow: hidden; // Keeps the answer contained during transition
+
+            .faq_question {
+                padding: 24px 0;
+                font-weight: 700;
+                font-size: 16px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                transition: 0.3s;
+                user-select: none;
+            }
+
+            .icon {
+                color: $festiveRed;
+                font-size: 24px;
+                font-weight: 400;
+                transition: transform 0.3s ease;
+            }
+
+            /* --- Hidden Answer State --- */
+            .faq_answer {
+                max-height: 0;
+                opacity: 0;
+                transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.4s ease;
+
+                p {
+                    margin: 0;
+                    font-size: 15px;
+                    line-height: 1.6;
+                    color: $gray_600;
+                    padding-right: 20px; // Leaves room so text doesn't touch the icon area
+                }
+            }
+
+            &:hover .faq_question {
+                color: $festiveRed;
+            }
+
+            /* --- Open (Active) State --- */
+            &.open {
+                .faq_question {
+                    color: $festiveRed;
+                    padding-bottom: 16px; // Reduces gap between question and answer
+                }
+
+                .icon {
+                    transform: rotate(90deg);
+                    color: $navy;
+                }
+
+                .faq_answer {
+                    max-height: 300px; // Arbitrary large height to allow full text reveal
+                    opacity: 1;
+                    padding-bottom: 24px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        .faq_grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+}

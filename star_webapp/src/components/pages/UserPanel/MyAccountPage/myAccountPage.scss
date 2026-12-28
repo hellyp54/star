@@ -1,0 +1,795 @@
+// src\components\pages\UserPanel\MyAccountPage\myAccountPage.scss
+@use '../../../../styles/variable' as *;
+
+.my_account_page {
+    width: 100%;
+    background: $gray_50;
+    overflow-x: clip;
+
+    .account_header_band {
+        padding: 32px 0 36px;
+        background:
+            radial-gradient(circle at 88% 16%, $gold_soft 0%, transparent 40%),
+            linear-gradient(180deg, $lightGreyBlue 0%, $white 100%);
+        border-bottom: 1px solid $gray_200;
+
+        .account_breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: $gray_500;
+            margin-bottom: 14px;
+
+            a {
+                font-weight: 600;
+
+                &:hover {
+                    color: $navy;
+                }
+            }
+
+            svg {
+                font-size: 9px;
+                color: $gray_400;
+            }
+
+            .current {
+                color: $navy;
+                font-weight: 700;
+            }
+        }
+
+        .account_title_row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+
+            .account_kicker {
+                display: inline-block;
+                font-family: $font-heading;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 1.3px;
+                text-transform: uppercase;
+                color: $deepGreen;
+                margin-bottom: 6px;
+            }
+
+            h1 {
+                font-size: clamp(24px, 3vw, 36px);
+                font-weight: 800;
+                letter-spacing: -0.8px;
+                color: $navy;
+            }
+
+            .header_quick_actions {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    }
+
+    .account_portal_body {
+        padding: 36px 0 96px;
+    }
+
+    .account_portal_grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    /* Sidebar */
+    .account_sidebar {
+        position: sticky;
+        top: 108px;
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 22px;
+        padding: 20px;
+        box-shadow: 0 16px 36px -24px rgba($navy, 0.14);
+
+        .sidebar_user_card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid $gray_100;
+            margin-bottom: 14px;
+
+            .avatar_initials {
+                width: 46px;
+                height: 46px;
+                border-radius: 14px;
+                background: $navy;
+                color: $white;
+                font-family: $font-heading;
+                font-size: 15px;
+                font-weight: 800;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .user_meta {
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+
+                strong {
+                    font-family: $font-heading;
+                    font-size: 14.5px;
+                    font-weight: 800;
+                    color: $navy;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                span {
+                    font-size: 12px;
+                    color: $gray_500;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+        }
+
+        .sidebar_nav_list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+
+            .sidebar_nav_btn {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                padding: 12px 14px;
+                border-radius: 12px;
+                border: 1px solid transparent;
+                background: transparent;
+                color: $gray_700;
+                font-family: $font-heading;
+                font-size: 13.5px;
+                font-weight: 700;
+                text-align: left;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                svg {
+                    font-size: 15px;
+                    color: $deepGreen;
+                    flex-shrink: 0;
+                }
+
+                &:hover {
+                    background: $lightGreyBlue;
+                    color: $navy;
+                }
+
+                &.active {
+                    background: $navy;
+                    color: $white;
+
+                    svg {
+                        color: $white;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Main Content Cards */
+    .account_content_area {
+        min-width: 0;
+    }
+
+    .account_section_stack {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .portal_card {
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 22px;
+        padding: 30px 32px;
+        box-shadow: 0 16px 36px -24px rgba($navy, 0.12);
+
+        .portal_card_head {
+            padding-bottom: 18px;
+            border-bottom: 1px solid $gray_100;
+            margin-bottom: 24px;
+
+            &.with_controls {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            h2 {
+                font-size: 20px;
+                font-weight: 800;
+                color: $navy;
+                margin-bottom: 4px;
+            }
+
+            p {
+                font-size: 13.5px;
+                color: $gray_500;
+            }
+        }
+    }
+
+    /* Shared Forms inside Portal */
+    .portal_form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        .form_two_col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form_three_col {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 0.75fr;
+            gap: 16px;
+        }
+
+        .form_field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+
+            label {
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                color: $navy;
+
+                .req {
+                    color: $festiveRed;
+                }
+            }
+
+            input {
+                width: 100%;
+                height: 46px;
+                padding: 0 14px;
+                border-radius: 10px;
+                border: 1.5px solid $gray_200;
+                background: $gray_50;
+                font-size: 14px;
+                color: $navy;
+                outline: none;
+                transition: border-color 0.2s ease, background 0.2s ease;
+
+                &:focus {
+                    background: $white;
+                    border-color: $navy;
+                }
+            }
+
+            &.has_error input {
+                border-color: $festiveRed;
+                background: rgba($festiveRed, 0.03);
+            }
+
+            .err_msg {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 12px;
+                font-weight: 600;
+                color: $festiveRed;
+            }
+        }
+
+        .inline_checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: $gray_700;
+            cursor: pointer;
+
+            input {
+                width: 16px;
+                height: 16px;
+                accent-color: $navy;
+            }
+        }
+
+        .form_footer_row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 8px;
+        }
+    }
+
+    /* Orders List */
+    .status_filter_pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        .filter_chip {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid $gray_200;
+            background: $gray_50;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            color: $navy;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: $lightGreyBlue;
+            }
+
+            &.active {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+            }
+        }
+    }
+
+    .orders_list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .order_row_card {
+            border: 1px solid $gray_200;
+            border-radius: 16px;
+            background: $gray_50;
+            overflow: hidden;
+
+            .order_top_bar {
+                padding: 14px 18px;
+                background: $lightGreyBlue;
+                border-bottom: 1px solid $gray_200;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+
+                .order_id_group {
+                    display: flex;
+                    flex-direction: column;
+
+                    strong {
+                        font-family: $font-heading;
+                        font-size: 14.5px;
+                        color: $navy;
+                    }
+
+                    span {
+                        font-size: 12px;
+                        color: $gray_500;
+                    }
+                }
+
+                .status_badge {
+                    padding: 5px 12px;
+                    border-radius: 999px;
+                    font-family: $font-heading;
+                    font-size: 11.5px;
+                    font-weight: 800;
+
+                    &.status_processing {
+                        background: $gold_soft;
+                        color: $navy;
+                    }
+
+                    &.status_shipped {
+                        background: rgba($navy, 0.1);
+                        color: $navy;
+                    }
+
+                    &.status_delivered {
+                        background: rgba($deepGreen, 0.14);
+                        color: $deepGreen;
+                    }
+                }
+            }
+
+            .order_items_preview {
+                padding: 14px 18px;
+                background: $white;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+
+                .ord_item_line {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+
+                    strong {
+                        display: block;
+                        font-size: 14px;
+                        color: $navy;
+                    }
+
+                    span {
+                        font-size: 12px;
+                        color: $gray_500;
+                    }
+
+                    .line_amt {
+                        font-family: $font-heading;
+                        font-size: 14px;
+                        font-weight: 700;
+                        color: $navy;
+                        white-space: nowrap;
+                    }
+                }
+            }
+
+            .order_bottom_bar {
+                padding: 14px 18px;
+                border-top: 1px solid $gray_200;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 12px;
+
+                .order_total_col {
+                    display: flex;
+                    align-items: baseline;
+                    gap: 8px;
+
+                    span {
+                        font-size: 12.5px;
+                        color: $gray_500;
+                    }
+
+                    strong {
+                        font-family: $font-heading;
+                        font-size: 18px;
+                        font-weight: 800;
+                        color: $navy;
+                    }
+                }
+
+                .order_btns {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+            }
+        }
+    }
+
+    /* Saved Addresses Grid */
+    .addresses_grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+
+        .address_card {
+            padding: 20px;
+            border-radius: 18px;
+            background: $gray_50;
+            border: 1.5px solid $gray_200;
+            display: flex;
+            flex-direction: column;
+
+            &.is_default {
+                border-color: rgba($navy, 0.45);
+                background: rgba($lightGreyBlue, 0.45);
+            }
+
+            .addr_card_top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                margin-bottom: 12px;
+
+                .addr_badges {
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 6px;
+
+                    .type_pill {
+                        padding: 4px 10px;
+                        border-radius: 999px;
+                        background: $white;
+                        border: 1px solid $gray_200;
+                        font-family: $font-heading;
+                        font-size: 11px;
+                        font-weight: 800;
+                        color: $navy;
+                    }
+
+                    .default_pill {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 5px;
+                        padding: 4px 10px;
+                        border-radius: 999px;
+                        background: $navy;
+                        color: $white;
+                        font-family: $font-heading;
+                        font-size: 11px;
+                        font-weight: 700;
+                    }
+                }
+
+                .del_addr_btn {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 8px;
+                    border: none;
+                    background: transparent;
+                    color: $gray_400;
+                    cursor: pointer;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    &:hover {
+                        background: rgba($festiveRed, 0.1);
+                        color: $festiveRed;
+                    }
+                }
+            }
+
+            h3 {
+                font-size: 16.5px;
+                font-weight: 800;
+                color: $navy;
+                margin-bottom: 10px;
+            }
+
+            .addr_lines {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                font-size: 13px;
+                color: $gray_600;
+                line-height: 1.5;
+                margin-bottom: 18px;
+
+                strong {
+                    color: $navy;
+                }
+            }
+
+            .addr_actions {
+                margin-top: auto;
+                padding-top: 12px;
+                border-top: 1px solid $gray_200;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+
+                .set_default_link {
+                    border: none;
+                    background: transparent;
+                    font-family: $font-heading;
+                    font-size: 12.5px;
+                    font-weight: 700;
+                    color: $deepGreen;
+                    text-decoration: underline;
+                    cursor: pointer;
+
+                    &:hover {
+                        color: $navy;
+                    }
+                }
+            }
+        }
+    }
+
+    .portal_empty_state {
+        padding: 44px 20px;
+        text-align: center;
+        color: $gray_500;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        svg {
+            font-size: 32px;
+            color: $gray_300;
+        }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+        .account_portal_grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .account_sidebar {
+            position: static;
+
+            .sidebar_nav_list {
+                flex-direction: row;
+                flex-wrap: wrap;
+
+                .sidebar_nav_btn {
+                    width: auto;
+                    flex: 1 1 auto;
+                    justify-content: center;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 767px) {
+        .account_portal_body {
+            padding: 24px 0 64px;
+        }
+
+        .portal_card {
+            padding: 22px 20px;
+        }
+
+        .portal_form {
+
+            .form_two_col,
+            .form_three_col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .addresses_grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .account_sidebar {
+            padding: 16px;
+
+            .sidebar_nav_list .sidebar_nav_btn {
+                padding: 10px 12px;
+                font-size: 12.5px;
+            }
+        }
+
+        .portal_card {
+            padding: 18px 16px;
+            border-radius: 18px;
+        }
+
+        .orders_list .order_row_card .order_items_preview .ord_item_line {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 320px) {
+        .account_sidebar .sidebar_nav_list {
+            flex-direction: column;
+
+            .sidebar_nav_btn {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        .portal_card {
+            padding: 16px 12px;
+            border-radius: 16px;
+        }
+
+        .portal_form .form_field input {
+            height: 42px;
+            font-size: 13px;
+        }
+    }
+}
+
+/* Order Detail Modal Body */
+.order_detail_modal_body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .ord_modal_meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: $lightGreyBlue;
+        font-size: 13px;
+
+        strong {
+            color: $navy;
+        }
+    }
+
+    .ord_modal_addr {
+        font-size: 13.5px;
+        color: $gray_700;
+
+        strong {
+            color: $navy;
+        }
+    }
+
+    .ord_modal_items {
+        border: 1px solid $gray_200;
+        border-radius: 12px;
+        overflow: hidden;
+
+        .ord_modal_item_row {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid $gray_100;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            strong {
+                display: block;
+                font-size: 14px;
+                color: $navy;
+            }
+
+            span {
+                font-size: 12px;
+                color: $gray_500;
+            }
+        }
+    }
+
+    .ord_modal_totals {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid $gray_200;
+
+        >div {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+
+            &.grand {
+                font-size: 16px;
+                color: $navy;
+            }
+        }
+    }
+}

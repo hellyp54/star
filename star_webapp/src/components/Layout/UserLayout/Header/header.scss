@@ -1,0 +1,1392 @@
+// src\components\pages\HomePage\sections\Header\header.scss
+@use '../../../../styles/variable' as *;
+
+.sp_minimal_header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    background: rgba($white, 0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid $gray_200;
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+
+    &.is_scrolled {
+        background: rgba($white, 0.98);
+        box-shadow: 0 12px 32px -14px rgba($navy, 0.12);
+    }
+
+    /* Ultra-slim Announcement Strip */
+    .header_micro_bar {
+        background: $lightGreyBlue;
+        border-bottom: 1px solid $gray_200;
+        padding: 7px 0;
+        font-size: 12px;
+        color: $gray_600;
+
+        .micro_inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .micro_tagline {
+            font-weight: 500;
+            letter-spacing: 0.1px;
+        }
+
+        .micro_contacts {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+
+            a {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-weight: 600;
+                color: $navy;
+                transition: color 0.2s ease;
+
+                svg {
+                    font-size: 11px;
+                    color: $deepGreen;
+                    flex-shrink: 0;
+                }
+
+                em {
+                    font-style: normal;
+                    font-weight: 500;
+                    color: $gray_500;
+                }
+
+                &:hover {
+                    color: $deepGreen;
+                }
+            }
+
+            .micro_email_link {
+                .email_short {
+                    display: none;
+                }
+            }
+
+            .divider {
+                color: $gray_300;
+            }
+        }
+    }
+
+    /* Clean Single-Row Main Navbar */
+    .header_main_bar {
+        width: 100%;
+
+        .main_bar_inner {
+            min-height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .header_left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex-shrink: 0;
+
+            .mobile_burger {
+                display: none;
+            }
+
+            .header_logo {
+                display: inline-flex;
+                align-items: center;
+                min-width: 0;
+
+                .logo_img {
+                    height: 36px;
+                    width: auto;
+                    max-width: 158px;
+                    object-fit: contain;
+                    transition: transform 0.25s ease;
+                }
+
+                &:hover .logo_img {
+                    transform: scale(1.03);
+                }
+            }
+        }
+
+        .desktop_nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 1 1 auto;
+            min-width: 0;
+
+            .all_products_pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                padding: 8px 13px;
+                border-radius: 999px;
+                border: 1px solid rgba($gold, 0.75);
+                background: $gold_soft;
+                color: $navy;
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                cursor: pointer;
+                white-space: nowrap;
+                flex-shrink: 0;
+                transition: all 0.22s ease;
+
+                .chev {
+                    font-size: 9px;
+                    transition: transform 0.25s ease;
+                }
+
+                &:hover,
+                &.active {
+                    background: $gold;
+                    border-color: $gold;
+                }
+
+                &.active .chev {
+                    transform: rotate(180deg);
+                }
+            }
+
+            .nav_links_list {
+                display: flex;
+                align-items: center;
+                list-style: none;
+                gap: 2px;
+                min-width: 0;
+
+                .nav_item {
+                    flex-shrink: 0;
+
+                    .nav_trigger {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 5px;
+                        padding: 8px 10px;
+                        border-radius: 999px;
+                        border: none;
+                        background: transparent;
+                        color: $gray_700;
+                        font-family: $font-heading;
+                        font-size: 13px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        white-space: nowrap;
+                        transition: color 0.2s ease, background 0.2s ease;
+
+                        .chev {
+                            font-size: 8.5px;
+                            color: $gray_400;
+                            transition: transform 0.25s ease, color 0.2s ease;
+                        }
+
+                        &:hover {
+                            background: $lightGreyBlue;
+                            color: $navy;
+                        }
+                    }
+
+                    &.active .nav_trigger {
+                        background: $lightGreyBlue;
+                        color: $navy;
+
+                        .chev {
+                            color: $navy;
+                            transform: rotate(180deg);
+                        }
+                    }
+
+                    &.nav_more_item .nav_trigger {
+                        color: $deepGreen;
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+
+        .header_right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon_action_btn {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid $gray_200;
+            background: $white;
+            color: $navy;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14.5px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+
+            &:hover,
+            &.active {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+            }
+
+            .cart_count {
+                position: absolute;
+                top: -3px;
+                right: -3px;
+                min-width: 18px;
+                height: 18px;
+                padding: 0 4px;
+                border-radius: 999px;
+                background: $gold;
+                color: $navy;
+                font-family: $font-heading;
+                font-size: 10px;
+                font-weight: 800;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2px solid $white;
+            }
+        }
+
+        /* Auth-Aware My Account Dropdown */
+        .account_dropdown_wrap {
+            position: relative;
+            flex-shrink: 0;
+
+            .account_pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                height: 38px;
+                padding: 0 13px;
+                border-radius: 999px;
+                border: 1px solid $gray_200;
+                background: $gray_50;
+                color: $navy;
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                cursor: pointer;
+                white-space: nowrap;
+                transition: all 0.22s ease;
+
+                svg {
+                    font-size: 13px;
+                }
+
+                .acc_dd_chev {
+                    font-size: 9px;
+                    color: $gray_400;
+                    transition: transform 0.22s ease, color 0.22s ease;
+
+                    &.rotated {
+                        transform: rotate(180deg);
+                    }
+                }
+
+                &:hover,
+                &.active {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+
+                    .acc_dd_chev {
+                        color: $white;
+                    }
+                }
+            }
+
+            .account_dropdown_menu {
+                position: absolute;
+                top: calc(100% + 10px);
+                right: 0;
+                width: 244px;
+                max-width: calc(100vw - 24px);
+                background: $white;
+                border: 1px solid $gray_200;
+                border-radius: 16px;
+                box-shadow: 0 22px 48px -14px rgba($navy, 0.2);
+                overflow: hidden;
+                z-index: 1050;
+
+                .dd_user_header {
+                    padding: 14px 16px;
+                    background: $lightGreyBlue;
+                    border-bottom: 1px solid $gray_200;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+
+                    strong {
+                        font-family: $font-heading;
+                        font-size: 13.5px;
+                        font-weight: 800;
+                        color: $navy;
+                    }
+
+                    span {
+                        font-size: 11.5px;
+                        color: $gray_500;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
+
+                .dd_guest_hint {
+                    padding: 8px 12px 6px;
+                    font-family: $font-heading;
+                    font-size: 11px;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 0.7px;
+                    color: $gray_400;
+                }
+
+                .dd_links_group {
+                    padding: 6px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+
+                    .dd_item {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        padding: 10px 12px;
+                        border-radius: 10px;
+                        font-family: $font-heading;
+                        font-size: 13.5px;
+                        font-weight: 600;
+                        color: $navy;
+                        transition: background 0.18s ease, color 0.18s ease;
+
+                        svg {
+                            font-size: 14px;
+                            color: $deepGreen;
+                            flex-shrink: 0;
+                        }
+
+                        &:hover {
+                            background: $lightGreyBlue;
+                            color: $navy;
+                        }
+                    }
+                }
+
+                .dd_footer_action {
+                    padding: 6px;
+                    border-top: 1px solid $gray_100;
+
+                    .dd_logout_btn {
+                        width: 100%;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        padding: 10px 12px;
+                        border-radius: 10px;
+                        border: none;
+                        background: transparent;
+                        font-family: $font-heading;
+                        font-size: 13.5px;
+                        font-weight: 700;
+                        color: $festiveRed;
+                        cursor: pointer;
+                        transition: background 0.18s ease;
+
+                        &:hover {
+                            background: rgba($festiveRed, 0.08);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* Expandable Search Bar with Built-In Close Icon */
+    .header_search_drawer {
+        border-top: 1px solid $gray_200;
+        background: $white;
+        padding: 14px 0;
+        box-shadow: 0 20px 40px -16px rgba($navy, 0.12);
+
+        .search_drawer_inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .search_drawer_form {
+            flex: 1;
+            min-width: 0;
+            max-width: 780px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 8px 6px 18px;
+            border-radius: 999px;
+            border: 1.5px solid $gray_200;
+            background: $gray_50;
+            transition: border-color 0.2s ease, background 0.2s ease;
+
+            &:focus-within {
+                background: $white;
+                border-color: $navy;
+            }
+
+            .search_input_row {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            button {
+                border-radius: 50px;
+            }
+
+            .form_icon {
+                color: $gray_400;
+                font-size: 15px;
+                flex-shrink: 0;
+            }
+
+            input {
+                flex: 1;
+                width: 100%;
+                min-width: 0;
+                border: none;
+                background: transparent;
+                outline: none;
+                font-size: 14.5px;
+                color: $navy;
+
+                &::placeholder {
+                    color: $gray_400;
+                }
+            }
+        }
+
+        .search_popup_close_btn {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid $gray_200;
+            background: $gray_50;
+            color: $navy;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+
+            &:hover {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+                transform: rotate(90deg);
+            }
+        }
+    }
+
+    /* Mega Menu Panel (Auto-Adapting Grid + Scrollable for Any Category Count) */
+    .mega_menu_panel {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: calc(100dvh - 140px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: $white;
+        border-top: 1px solid $gray_100;
+        border-bottom: 1px solid $gray_200;
+        box-shadow: 0 28px 60px -18px rgba($navy, 0.14);
+        padding: 28px 0 32px;
+
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: $gray_300;
+            border-radius: 999px;
+        }
+
+        .mega_all_wrapper {
+            .mega_all_top_bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                padding-bottom: 16px;
+                margin-bottom: 22px;
+                border-bottom: 1px solid $gray_200;
+
+                .mega_all_heading {
+                    display: flex;
+                    align-items: baseline;
+                    gap: 12px;
+
+                    h4 {
+                        font-size: 16px;
+                        font-weight: 800;
+                        color: $navy;
+                    }
+
+                    span {
+                        font-size: 12px;
+                        font-weight: 600;
+                        color: $gray_500;
+                    }
+                }
+
+                .mega_all_actions {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    .view_all_catalog_link {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 8px 16px;
+                        border-radius: 999px;
+                        background: $navy;
+                        color: $white;
+                        font-family: $font-heading;
+                        font-size: 12.5px;
+                        font-weight: 700;
+                        transition: background 0.2s ease, transform 0.2s ease;
+
+                        svg {
+                            font-size: 11px;
+                        }
+
+                        &:hover {
+                            background: $brand_deep;
+                            transform: translateX(2px);
+                        }
+                    }
+
+                    .mega_close_btn {
+                        width: 34px;
+                        height: 34px;
+                        border-radius: 50%;
+                        border: 1px solid $gray_200;
+                        background: $gray_50;
+                        color: $navy;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 13px;
+                        cursor: pointer;
+                        transition: all 0.2s ease;
+
+                        &:hover {
+                            background: $navy;
+                            border-color: $navy;
+                            color: $white;
+                        }
+                    }
+                }
+            }
+
+            .mega_all_grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+                gap: 24px 20px;
+
+                .mega_col {
+                    min-width: 0;
+
+                    h5 {
+                        font-size: 12.5px;
+                        font-weight: 800;
+                        color: $navy;
+                        text-transform: uppercase;
+                        letter-spacing: 0.6px;
+                        margin-bottom: 12px;
+                        padding-bottom: 8px;
+                        border-bottom: 2px solid $gold_soft;
+
+                        a:hover {
+                            color: $deepGreen;
+                        }
+                    }
+
+                    ul {
+                        list-style: none;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+
+                        a {
+                            display: block;
+                            font-size: 13px;
+                            color: $gray_600;
+                            transition: color 0.2s ease, padding-left 0.2s ease;
+
+                            &:hover {
+                                color: $deepGreen;
+                                padding-left: 4px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .mega_single_grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 32px;
+            align-items: center;
+
+            .mega_kicker {
+                display: block;
+                font-family: $font-heading;
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: $gray_400;
+                margin-bottom: 14px;
+            }
+
+            .mega_items_grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+                gap: 10px;
+
+                .mega_item_link {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 8px;
+                    padding: 12px 14px;
+                    border-radius: 12px;
+                    background: $gray_50;
+                    border: 1px solid $gray_200;
+                    font-family: $font-heading;
+                    font-size: 13.5px;
+                    font-weight: 600;
+                    color: $navy;
+                    transition: all 0.22s ease;
+
+                    .arrow {
+                        font-size: 10px;
+                        color: $gray_400;
+                        flex-shrink: 0;
+                        transition: transform 0.22s ease, color 0.22s ease;
+                    }
+
+                    &:hover {
+                        background: $gold_soft;
+                        border-color: rgba($gold, 0.7);
+
+                        .arrow {
+                            color: $navy;
+                            transform: translateX(3px);
+                        }
+                    }
+                }
+            }
+
+            .mega_feature_box {
+                padding: 24px;
+                border-radius: 18px;
+                background: $lightGreyBlue;
+                border: 1px solid $gray_200;
+
+                .feature_tag {
+                    display: inline-block;
+                    padding: 4px 10px;
+                    border-radius: 999px;
+                    background: $gold_soft;
+                    color: $navy;
+                    font-size: 11px;
+                    font-weight: 700;
+                    margin-bottom: 10px;
+                }
+
+                h4 {
+                    font-size: 19px;
+                    font-weight: 800;
+                    color: $navy;
+                    margin-bottom: 6px;
+                }
+
+                p {
+                    font-size: 13px;
+                    color: $gray_600;
+                    line-height: 1.6;
+                    margin-bottom: 18px;
+                }
+            }
+        }
+    }
+
+    /* Extra-Large & Large Desktop */
+    @media (min-width: 1440px) {
+        .header_main_bar {
+            .main_bar_inner {
+                min-height: 80px;
+                gap: 24px;
+            }
+
+            .header_left .header_logo .logo_img {
+                height: 40px;
+                max-width: 175px;
+            }
+
+            .desktop_nav {
+                gap: 10px;
+
+                .nav_links_list .nav_item .nav_trigger {
+                    padding: 9px 13px;
+                    font-size: 13.5px;
+                }
+            }
+        }
+    }
+
+    @media (min-width: 1680px) {
+        .header_main_bar .header_left .header_logo .logo_img {
+            height: 42px;
+            max-width: 190px;
+        }
+    }
+
+    /* Medium Desktop (1025px – 1300px): Compact Account Pill to Guarantee Zero Overlap */
+    @media (max-width: 1300px) {
+        .header_main_bar {
+            .main_bar_inner {
+                gap: 12px;
+            }
+
+            .header_left .header_logo .logo_img {
+                height: 34px;
+                max-width: 142px;
+            }
+
+            .account_dropdown_wrap .account_pill {
+                width: 38px;
+                height: 38px;
+                padding: 0;
+                justify-content: center;
+
+                span,
+                .acc_dd_chev {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    /* Small Desktop (1025px – 1199px) */
+    @media (max-width: 1199px) {
+        .header_main_bar {
+            .main_bar_inner {
+                gap: 10px;
+            }
+
+            .header_left .header_logo .logo_img {
+                height: 32px;
+                max-width: 130px;
+            }
+
+            .desktop_nav {
+                gap: 4px;
+
+                .all_products_pill {
+                    padding: 7px 11px;
+                    font-size: 12px;
+                }
+
+                .nav_links_list .nav_item .nav_trigger {
+                    padding: 8px 8px;
+                    font-size: 12px;
+                }
+            }
+
+            .icon_action_btn,
+            .account_dropdown_wrap .account_pill {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+        }
+
+        .mega_menu_panel .mega_single_grid {
+            grid-template-columns: 1fr 270px;
+            gap: 24px;
+        }
+    }
+
+    /* Tablet Landscape & Below (<= 1024px) */
+    @media (max-width: 1024px) {
+        .header_micro_bar {
+            .micro_tagline {
+                display: none;
+            }
+
+            .micro_inner {
+                justify-content: center;
+            }
+        }
+
+        .header_main_bar {
+            .main_bar_inner {
+                min-height: 66px;
+                gap: 12px;
+            }
+
+            .header_left {
+                flex-shrink: 1;
+
+                .mobile_burger {
+                    display: inline-flex;
+                }
+
+                .header_logo .logo_img {
+                    height: 36px;
+                    max-width: 155px;
+                }
+            }
+
+            .desktop_nav {
+                display: none;
+            }
+        }
+    }
+
+    /* Mobile Landscape (<= 767px) */
+    @media (max-width: 767px) {
+        .header_micro_bar {
+            font-size: 11.5px;
+        }
+
+        .header_main_bar {
+            .main_bar_inner {
+                min-height: 62px;
+                gap: 10px;
+            }
+
+            .header_left .header_logo .logo_img {
+                height: 32px;
+                max-width: 138px;
+            }
+        }
+    }
+
+    /* Large Phone (<= 640px) */
+    @media (max-width: 640px) {
+        .header_micro_bar .micro_contacts {
+            gap: 8px;
+
+            em {
+                display: none;
+            }
+        }
+    }
+
+    /* Mobile Portrait (<= 575px): Show "1300 853 435 | Email us" */
+    @media (max-width: 575px) {
+        .header_micro_bar {
+            padding: 6px 0;
+
+            .micro_contacts {
+                font-size: 11.5px;
+                gap: 8px;
+
+                .micro_email_link {
+                    .email_full {
+                        display: none;
+                    }
+
+                    .email_short {
+                        display: inline;
+                    }
+                }
+            }
+        }
+
+        .header_main_bar {
+            .main_bar_inner {
+                min-height: 58px;
+                gap: 8px;
+            }
+
+            .header_left {
+                gap: 8px;
+
+                .header_logo .logo_img {
+                    height: 28px;
+                    max-width: 116px;
+                }
+            }
+
+            .header_right {
+                gap: 6px;
+            }
+
+            .icon_action_btn,
+            .account_dropdown_wrap .account_pill {
+                width: 34px;
+                height: 34px;
+                font-size: 13.5px;
+            }
+
+            .icon_action_btn .cart_count {
+                top: -2px;
+                right: -2px;
+                min-width: 16px;
+                height: 16px;
+                font-size: 9.5px;
+            }
+        }
+
+        .header_search_drawer {
+            padding: 12px 0;
+
+            .search_drawer_inner {
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .search_drawer_form {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                border-radius: 14px;
+                padding: 10px 12px;
+
+                .search_drawer_submit {
+                    width: 100%;
+                }
+            }
+
+            .search_popup_close_btn {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+                margin-top: 2px;
+            }
+        }
+    }
+
+    /* Small Mobile (<= 320px) */
+    @media (max-width: 320px) {
+        .header_micro_bar .micro_contacts {
+            font-size: 10.5px;
+            gap: 6px;
+        }
+
+        .header_main_bar {
+            .main_bar_inner {
+                min-height: 54px;
+                gap: 6px;
+            }
+
+            .header_left {
+                gap: 6px;
+
+                .header_logo .logo_img {
+                    height: 24px;
+                    max-width: 92px;
+                }
+            }
+
+            .header_right {
+                gap: 5px;
+            }
+
+            .icon_action_btn,
+            .account_dropdown_wrap .account_pill {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+        }
+
+        .header_search_drawer {
+            .search_drawer_form {
+                padding: 8px 10px;
+
+                input {
+                    font-size: 13px;
+                }
+            }
+
+            .search_popup_close_btn {
+                width: 32px;
+                height: 32px;
+                font-size: 12.5px;
+            }
+        }
+    }
+
+    /* Ultra-Small Devices (<= 280px) */
+    @media (max-width: 280px) {
+        .header_micro_bar {
+            font-size: 10px;
+            padding: 5px 0;
+        }
+
+        .header_main_bar {
+            .main_bar_inner {
+                min-height: 50px;
+                gap: 4px;
+            }
+
+            .header_left {
+                gap: 5px;
+
+                .header_logo .logo_img {
+                    height: 21px;
+                    max-width: 74px;
+                }
+            }
+
+            .header_right {
+                gap: 4px;
+            }
+
+            .icon_action_btn,
+            .account_dropdown_wrap .account_pill {
+                width: 28px;
+                height: 28px;
+                font-size: 11.5px;
+            }
+
+            .icon_action_btn .cart_count {
+                min-width: 14px;
+                height: 14px;
+                font-size: 8.5px;
+            }
+        }
+    }
+}
+
+.sp_mobile_backdrop {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    background: rgba($brand_deep, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1200;
+    touch-action: none;
+}
+
+.sp_mobile_drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(320px, 88vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    background: $white;
+    z-index: 1201;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 24px 0 60px rgba($navy, 0.2);
+    font-family: $font-family;
+
+    .drawer_head {
+        flex-shrink: 0;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid $gray_200;
+        background: $white;
+
+        .drawer_logo {
+            height: 32px;
+            width: auto;
+            max-width: 140px;
+            object-fit: contain;
+        }
+
+        .drawer_close_btn {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid $gray_200;
+            background: $gray_50;
+            color: $navy;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+            }
+        }
+    }
+
+    .drawer_scroll {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        padding: 16px 18px 20px;
+
+        &::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: $gray_300;
+            border-radius: 999px;
+        }
+
+        .drawer_label {
+            display: block;
+            font-family: $font-heading;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: $gray_400;
+            margin-bottom: 10px;
+        }
+
+        .mobile_accordions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .drawer_all_link {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 12px 14px;
+                border-radius: 12px;
+                background: $gold_soft;
+                border: 1px solid rgba($gold, 0.65);
+                font-family: $font-heading;
+                font-size: 13.5px;
+                font-weight: 700;
+                color: $navy;
+                margin-bottom: 4px;
+            }
+
+            .acc_item {
+                border: 1px solid $gray_200;
+                border-radius: 12px;
+
+                .acc_head {
+                    width: 100%;
+                    padding: 12px 14px;
+                    border: none;
+                    border-radius: 11px;
+                    background: $gray_50;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 8px;
+                    font-family: $font-heading;
+                    font-size: 13.5px;
+                    font-weight: 700;
+                    color: $navy;
+                    cursor: pointer;
+                    transition: background 0.2s ease, color 0.2s ease;
+
+                    .acc_chev {
+                        font-size: 10.5px;
+                        color: $gray_400;
+                        flex-shrink: 0;
+                        transition: transform 0.25s ease, color 0.2s ease;
+                    }
+                }
+
+                &.open {
+                    border-color: $navy;
+
+                    .acc_head {
+                        background: $navy;
+                        color: $white;
+                        border-radius: 10px 10px 0 0;
+
+                        .acc_chev {
+                            color: $white;
+                            transform: rotate(180deg);
+                        }
+                    }
+                }
+
+                .acc_list {
+                    list-style: none;
+                    padding: 6px 14px 10px;
+                    background: $white;
+                    border-radius: 0 0 11px 11px;
+                    overflow: hidden;
+
+                    li a {
+                        display: block;
+                        padding: 8px 2px;
+                        font-size: 13px;
+                        font-weight: 500;
+                        color: $gray_700;
+                        border-bottom: 1px solid $gray_100;
+
+                        &:hover {
+                            color: $deepGreen;
+                        }
+                    }
+
+                    li:last-child a {
+                        border-bottom: none;
+                    }
+                }
+            }
+        }
+
+        .drawer_account_block {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid $gray_200;
+
+            .drawer_account_links {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+
+                a {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 10px 12px;
+                    border-radius: 10px;
+                    background: $gray_50;
+                    border: 1px solid $gray_200;
+                    font-family: $font-heading;
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: $navy;
+                    transition: background 0.2s ease;
+
+                    svg {
+                        color: $deepGreen;
+                        font-size: 13px;
+                        flex-shrink: 0;
+                    }
+
+                    &:hover {
+                        background: $lightGreyBlue;
+                    }
+                }
+            }
+        }
+    }
+
+    .drawer_foot {
+        flex-shrink: 0;
+        padding: 14px 18px;
+        border-top: 1px solid $gray_200;
+        background: $gray_50;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .drawer_call_chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: $lightGreyBlue;
+            border: 1px solid $gray_200;
+            color: $navy;
+            font-family: $font-heading;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .drawer_auth_row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+    }
+
+    @media (max-width: 320px) {
+        width: min(300px, 92vw);
+
+        .drawer_head {
+            padding: 12px 14px;
+
+            .drawer_logo {
+                height: 26px;
+                max-width: 110px;
+            }
+        }
+
+        .drawer_scroll {
+            padding: 14px;
+        }
+
+        .drawer_foot {
+            padding: 12px 14px;
+
+            .drawer_call_chip {
+                font-size: 11.5px;
+            }
+        }
+    }
+
+    @media (max-width: 280px) {
+        width: 94vw;
+
+        .drawer_foot .drawer_auth_row {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+/* Scroll lock when mobile side drawer is open */
+html.sp_scroll_locked,
+body.sp_scroll_locked {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}

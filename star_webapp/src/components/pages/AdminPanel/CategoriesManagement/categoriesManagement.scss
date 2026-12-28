@@ -1,0 +1,499 @@
+// src\components\pages\AdminPanel\CategoriesManagement\categoriesManagement.scss
+@use '../../../../styles/variable' as *;
+
+.categories_management_page {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .crud_top_bar {
+        align-items: center;
+        gap: 16px 28px;
+
+        .crud_heading_col {
+            flex: 1 1 320px;
+            max-width: 720px;
+        }
+    }
+
+    /* Top Tab Switcher + Parent Category Filter Row */
+    .taxonomy_top_controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .taxonomy_tab_bar {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 5px;
+        border-radius: 14px;
+        background: $white;
+        border: 1px solid $gray_200;
+        box-shadow: 0 10px 24px -18px rgba($navy, 0.14);
+
+        .taxonomy_tab_btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            font-family: $font-heading;
+            font-size: 13px;
+            font-weight: 700;
+            color: $gray_600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            svg {
+                font-size: 13px;
+                color: $gray_400;
+                transition: color 0.2s ease;
+            }
+
+            small {
+                padding: 2px 8px;
+                border-radius: 999px;
+                background: $lightGreyBlue;
+                font-size: 11px;
+                font-weight: 800;
+                color: $navy;
+            }
+
+            &:hover {
+                background: $gray_50;
+                color: $navy;
+
+                svg {
+                    color: $navy;
+                }
+            }
+
+            &.active {
+                background: $navy;
+                color: $white;
+
+                svg {
+                    color: $gold;
+                }
+
+                small {
+                    background: rgba($white, 0.2);
+                    color: $white;
+                }
+            }
+        }
+    }
+
+    .parent_filter_bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        .filter_lbl {
+            font-family: $font-heading;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: $gray_600;
+            white-space: nowrap;
+        }
+
+        .filter_dropdown_wrap {
+            min-width: 225px;
+        }
+
+        .clear_parent_filter_btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 40px;
+            padding: 0 13px;
+            border-radius: 10px;
+            border: 1px solid rgba($festiveRed, 0.28);
+            background: rgba($festiveRed, 0.06);
+            color: $festiveRed;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+
+            &:hover {
+                background: $festiveRed;
+                border-color: $festiveRed;
+                color: $white;
+            }
+        }
+    }
+
+    /* Table Cell Helpers */
+    .cat_identity_cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+
+        .cat_identity_meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            min-width: 0;
+
+            .cat_name_txt {
+                font-family: $font-heading;
+                font-size: 13.5px;
+                font-weight: 700;
+                color: $navy;
+                line-height: 1.35;
+            }
+        }
+    }
+
+    .cat_sub_count_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: transform 0.18s ease;
+
+        .sub_jump_ico {
+            font-size: 10px;
+            color: $gray_400;
+            transition: transform 0.18s ease, color 0.18s ease;
+        }
+
+        &:hover {
+            .sp_badge {
+                background: $navy;
+                color: $white;
+            }
+
+            .sub_jump_ico {
+                color: $navy;
+                transform: translateX(3px);
+            }
+        }
+    }
+
+    .cat_defaults_cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+
+        strong {
+            font-family: $font-heading;
+            font-size: 13px;
+            font-weight: 700;
+            color: $navy;
+        }
+
+        span {
+            font-size: 11.5px;
+            color: $gray_500;
+        }
+    }
+
+    .cat_visibility_badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .cat_order_num {
+        font-family: $font-heading;
+        font-size: 13px;
+        font-weight: 800;
+        color: $navy;
+    }
+
+    .cat_sub_text {
+        font-size: 12.5px;
+        color: $gray_600;
+    }
+
+    @media (max-width: 768px) {
+        .taxonomy_top_controls {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .parent_filter_bar {
+            width: 100%;
+
+            .filter_dropdown_wrap {
+                flex: 1 1 180px;
+                min-width: 0;
+            }
+        }
+    }
+
+    @media (max-width: 575px) {
+        .taxonomy_tab_bar {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            .taxonomy_tab_btn {
+                justify-content: center;
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+        }
+
+        .parent_filter_bar {
+            flex-direction: column;
+            align-items: stretch;
+
+            .clear_parent_filter_btn {
+                justify-content: center;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        .taxonomy_tab_bar {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
+
+/* =========================================================================
+   MODAL CHIPS CONTROLS (Sizes Picker & Branding Methods)
+   ========================================================================= */
+.cat_chips_control {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: $gray_50;
+    border: 1px solid $gray_200;
+
+    .preset_pills_row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+
+        .toggle_pill_btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 13px;
+            border-radius: 9px;
+            border: 1.5px solid $gray_200;
+            background: $white;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            color: $navy;
+            cursor: pointer;
+            transition: all 0.18s ease;
+
+            svg {
+                font-size: 10px;
+            }
+
+            &:hover {
+                border-color: rgba($navy, 0.45);
+                background: $lightGreyBlue;
+            }
+
+            &.active {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+            }
+        }
+    }
+
+    .removable_chips_row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+
+        .removable_chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: $lightGreyBlue;
+            border: 1px solid rgba($navy, 0.22);
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            color: $navy;
+
+            &.branding_variant {
+                background: $white;
+                border-color: $gray_300;
+            }
+
+            button {
+                border: none;
+                background: transparent;
+                color: $gray_500;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 10.5px;
+                cursor: pointer;
+                padding: 0;
+                transition: color 0.16s ease;
+
+                &:hover {
+                    color: $festiveRed;
+                }
+            }
+        }
+    }
+
+    .inline_chip_add_row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chip_add_btn {
+            height: 44px;
+            padding: 0 16px;
+            border-radius: 10px;
+            border: 1px solid $navy;
+            background: $navy;
+            color: $white;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.18s ease;
+
+            &:hover {
+                background: $brand_deep;
+            }
+        }
+    }
+
+    @media (max-width: 575px) {
+        .inline_chip_add_row {
+            flex-direction: column;
+            align-items: stretch;
+
+            .chip_add_btn {
+                height: 38px;
+                justify-content: center;
+            }
+        }
+    }
+}
+
+/* =========================================================================
+   VIEW MODAL SPECIFIC STYLES (Portaled inside CustomModal)
+   ========================================================================= */
+.cat_view_media_grid {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+
+    .media_preview_block {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+
+        .media_caption {
+            font-size: 11px;
+            font-weight: 700;
+            color: $gray_500;
+        }
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.cat_view_subs_block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    .cat_empty_hint {
+        font-size: 12.5px;
+        font-weight: 500;
+        font-style: italic;
+        color: $gray_400;
+    }
+
+    .manage_subs_inline_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: 9px;
+        border: 1px solid $navy;
+        background: $white;
+        color: $navy;
+        font-family: $font-heading;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+
+        svg {
+            font-size: 11px;
+        }
+
+        &:hover {
+            background: $navy;
+            color: $white;
+        }
+    }
+}
+
+.cat_view_chips_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.cat_preview_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: $navy;
+    transition: opacity 0.18s ease;
+
+    svg {
+        font-size: 11px;
+        color: $deepGreen;
+    }
+
+    &:hover {
+        opacity: 0.8;
+    }
+}

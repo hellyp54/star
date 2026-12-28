@@ -1,0 +1,470 @@
+// src\components\pages\HomePage\sections\Footer\footer.scss
+@use '../../../../styles/variable' as *;
+
+.modern_sp_footer {
+    background: $white;
+    border-top: 1px solid $gray_200;
+    padding: 72px 0 32px;
+    color: $gray_600;
+    position: relative;
+
+    /* Top Newsletter & Conversion Card */
+    .footer_cta_banner {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 32px;
+        align-items: center;
+        padding: 36px 40px;
+        border-radius: 26px;
+        background:
+            radial-gradient(circle at 92% 18%, $gold_soft 0%, transparent 45%),
+            linear-gradient(135deg, $lightGreyBlue 0%, $gray_50 100%);
+        border: 1px solid $gray_200;
+        margin-bottom: 56px;
+
+        .cta_copy {
+            .cta_kicker {
+                display: inline-block;
+                font-family: $font-heading;
+                font-size: 11.5px;
+                font-weight: 800;
+                letter-spacing: 1.2px;
+                text-transform: uppercase;
+                color: $deepGreen;
+                margin-bottom: 8px;
+            }
+
+            h3 {
+                font-size: clamp(19px, 2.3vw, 26px);
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                color: $navy;
+                line-height: 1.25;
+            }
+        }
+
+        .cta_newsletter_form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px 6px 18px;
+            border-radius: 999px;
+            background: $white;
+            border: 1.5px solid $gray_200;
+            box-shadow: 0 10px 28px -14px rgba($navy, 0.12);
+            transition: border-color 0.2s ease;
+
+            &:focus-within {
+                border-color: $navy;
+            }
+
+            input {
+                flex: 1;
+                min-width: 0;
+                border: none;
+                background: transparent;
+                outline: none;
+                font-size: 14px;
+                color: $navy;
+
+                &::placeholder {
+                    color: $gray_400;
+                }
+            }
+
+            button {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 11px 22px;
+                border-radius: 999px;
+                border: none;
+                background: $navy;
+                color: $white;
+                font-family: $font-heading;
+                font-size: 13px;
+                font-weight: 700;
+                cursor: pointer;
+                flex-shrink: 0;
+                transition: background 0.2s ease, transform 0.2s ease;
+
+                &:hover {
+                    background: $brand_deep;
+                    transform: translateX(2px);
+                }
+            }
+        }
+    }
+
+    /* Main Asymmetric Brand + 3 Link Columns */
+    .footer_directory_grid {
+        display: grid;
+        grid-template-columns: 1.15fr 1.85fr;
+        gap: 56px;
+        padding-bottom: 48px;
+        border-bottom: 1px solid $gray_200;
+    }
+
+    .footer_brand_panel {
+        padding: 28px;
+        border-radius: 22px;
+        background: $gray_50;
+        border: 1px solid $gray_200;
+
+        .brand_logo_box {
+            display: inline-flex;
+            margin-bottom: 16px;
+
+            .footer_logo_img {
+                height: 38px;
+                width: auto;
+                max-width: 170px;
+                object-fit: contain;
+            }
+        }
+
+        .brand_tagline {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: $gray_600;
+            margin-bottom: 20px;
+        }
+
+        .direct_contact_pills {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+
+            a {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: $font-heading;
+                font-size: 13.5px;
+                font-weight: 700;
+                color: $navy;
+                word-break: break-word;
+                transition: color 0.2s ease;
+
+                svg {
+                    color: $deepGreen;
+                    font-size: 13px;
+                    flex-shrink: 0;
+                }
+
+                &:hover {
+                    color: $deepGreen;
+                }
+            }
+        }
+
+        .assurance_badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+
+            span {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 5px 10px;
+                border-radius: 8px;
+                background: $white;
+                border: 1px solid $gray_200;
+                font-size: 11px;
+                font-weight: 700;
+                color: $navy;
+
+                svg {
+                    color: $deepGreen;
+                    flex-shrink: 0;
+                }
+            }
+        }
+
+        .footer_social_links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            a {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                background: $white;
+                border: 1px solid $gray_200;
+                color: $navy;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 14px;
+                transition: all 0.22s ease;
+
+                &:hover {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                    transform: translateY(-2px);
+                }
+            }
+        }
+    }
+
+    .footer_nav_columns {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        padding-top: 8px;
+
+        .nav_col {
+            h4 {
+                font-size: 12px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: $navy;
+                margin-bottom: 18px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid $gray_200;
+            }
+
+            ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 11px;
+
+                li a {
+                    font-size: 13.5px;
+                    color: $gray_600;
+                    transition: color 0.2s ease, padding-left 0.2s ease;
+
+                    &:hover {
+                        color: $navy;
+                        font-weight: 600;
+                        padding-left: 4px;
+                    }
+                }
+            }
+        }
+    }
+
+    .footer_legal_bar {
+        padding-top: 24px;
+        padding-right: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 13px;
+        color: $gray_500;
+
+        span {
+            font-family: $font-heading;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: $navy;
+        }
+        p a {
+            color: $gray_500;
+            &:hover {
+                color: $navy;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    /* Floating Support Chat Widget */
+    .floating_support_widget {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 950;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+
+        .chat_popover {
+            position: relative;
+            max-width: 280px;
+            background: $white;
+            color: $gray_700;
+            padding: 16px 32px 16px 16px;
+            border-radius: 16px 16px 4px 16px;
+            border: 1px solid $gray_200;
+            box-shadow: 0 18px 40px -12px rgba($navy, 0.2);
+            font-size: 13px;
+            line-height: 1.55;
+
+            .popover_close {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: transparent;
+                border: none;
+                color: $gray_400;
+                cursor: pointer;
+                font-size: 12px;
+
+                &:hover {
+                    color: $navy;
+                }
+            }
+        }
+
+        .support_fab {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: none;
+            background: $navy;
+            color: $white;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 12px 28px -6px rgba($navy, 0.35);
+        }
+    }
+
+    @media (min-width: 1440px) {
+        padding: 88px 0 36px;
+
+        .footer_cta_banner {
+            padding: 44px 48px;
+        }
+    }
+
+    @media (max-width: 1199px) {
+        .footer_directory_grid {
+            gap: 36px;
+        }
+
+        .footer_nav_columns {
+            gap: 24px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .footer_cta_banner {
+            grid-template-columns: 1fr;
+            padding: 28px 24px;
+            gap: 20px;
+        }
+
+        .footer_directory_grid {
+            grid-template-columns: 1fr;
+            gap: 36px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        padding: 60px 0 32px;
+    }
+
+    @media (max-width: 767px) {
+        .footer_nav_columns {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .footer_legal_bar {
+            padding-right: 0;
+            padding-bottom: 48px;
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 640px) {
+        padding: 52px 0 36px;
+
+        .footer_cta_banner .cta_newsletter_form {
+            border-radius: 16px;
+            flex-direction: column;
+            align-items: stretch;
+            padding: 10px;
+            input {
+                min-height: 40px;
+            }
+            button {
+                justify-content: center;
+            }
+        }
+
+        .footer_nav_columns {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .footer_cta_banner {
+            padding: 22px 18px;
+            border-radius: 20px;
+            margin-bottom: 36px;
+        }
+
+        .footer_brand_panel {
+            padding: 22px 18px;
+            border-radius: 18px;
+        }
+
+        .floating_support_widget {
+            bottom: 16px;
+            right: 16px;
+
+            .support_fab {
+                width: 46px;
+                height: 46px;
+                font-size: 18px;
+            }
+
+            .chat_popover {
+                max-width: calc(100vw - 32px);
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        padding: 40px 0 32px;
+
+        .footer_cta_banner {
+            padding: 18px 14px;
+        }
+
+        .footer_brand_panel {
+            padding: 16px 14px;
+
+            .direct_contact_pills a {
+                font-size: 12px;
+            }
+        }
+
+        .floating_support_widget {
+            bottom: 12px;
+            right: 12px;
+
+            .support_fab {
+                width: 42px;
+                height: 42px;
+                font-size: 16px;
+            }
+        }
+    }
+
+    @media (max-width: 280px) {
+        .footer_brand_panel .brand_logo_box .footer_logo_img {
+            height: 30px;
+            max-width: 130px;
+        }
+
+        .footer_cta_banner .cta_newsletter_form input {
+            font-size: 12.5px;
+        }
+    }
+}

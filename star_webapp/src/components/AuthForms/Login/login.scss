@@ -1,0 +1,672 @@
+@use '../../../styles/variable' as *;
+
+.auth_login_page {
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 10% 14%, rgba($gold, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 90% 86%, rgba($deepGreen, 0.1) 0%, transparent 44%),
+        linear-gradient(180deg, $lightGreyBlue 0%, $gray_50 48%, $white 100%);
+    overflow-x: clip;
+
+    /* Sticky Standalone Brand Header */
+    .standalone_auth_bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        width: 100%;
+        background: rgba($white, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid $gray_200;
+        padding: 14px 0;
+
+        .auth_bar_inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .auth_brand_logo {
+            display: inline-flex;
+            align-items: center;
+
+            img {
+                height: 38px;
+                width: auto;
+                max-width: 170px;
+                object-fit: contain;
+                transition: transform 0.22s ease;
+            }
+
+            &:hover img {
+                transform: scale(1.02);
+            }
+        }
+
+        .back_store_link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: $gray_50;
+            border: 1px solid $gray_200;
+            font-family: $font-heading;
+            font-size: 13px;
+            font-weight: 700;
+            color: $navy;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+
+            svg {
+                font-size: 11px;
+                transition: transform 0.2s ease;
+            }
+
+            &:hover {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+
+                svg {
+                    transform: translateX(-2px);
+                }
+            }
+        }
+    }
+
+    /* Main Content Area */
+    .auth_body_section {
+        flex: 1;
+        width: 100%;
+        padding: 48px 0 80px;
+    }
+
+    .auth_page_intro {
+        text-align: center;
+        max-width: 660px;
+        margin: 0 auto 38px;
+
+        .auth_kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba($deepGreen, 0.08);
+            border: 1px solid rgba($deepGreen, 0.18);
+            font-family: $font-heading;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: $deepGreen;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(24px, 3.2vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.9px;
+            line-height: 1.18;
+            color: $navy;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 15px;
+            color: $gray_600;
+            line-height: 1.68;
+        }
+    }
+
+    /* Customer Login 2-Column Split Grid */
+    .login_split_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+        gap: 28px;
+        align-items: stretch;
+        max-width: 1080px;
+        margin: 0 auto;
+    }
+
+    /* Shared Login Form Card (Customer & Admin) */
+    .login_form_card {
+        min-width: 0;
+        background: $white;
+        border: 1px solid $gray_200;
+        border-top: 4px solid $navy;
+        border-radius: 24px;
+        padding: 36px 34px;
+        box-shadow: 0 24px 52px -24px rgba($navy, 0.16);
+        display: flex;
+        flex-direction: column;
+
+        .card_top_title {
+            margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid $gray_100;
+
+            h2 {
+                font-size: 21px;
+                font-weight: 800;
+                letter-spacing: -0.3px;
+                color: $navy;
+                margin-bottom: 4px;
+            }
+
+            p {
+                font-size: 13.5px;
+                color: $gray_500;
+                line-height: 1.5;
+            }
+        }
+
+        .auth_form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form_field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+
+            label {
+                font-family: $font-heading;
+                font-size: 13px;
+                font-weight: 700;
+                color: $navy;
+
+                .req_star {
+                    color: $festiveRed;
+                }
+            }
+
+            .input_with_icon {
+                position: relative;
+                display: flex;
+                align-items: center;
+
+                .field_icon {
+                    position: absolute;
+                    left: 14px;
+                    font-size: 14px;
+                    color: $gray_400;
+                    pointer-events: none;
+                    transition: color 0.2s ease;
+                }
+
+                input {
+                    width: 100%;
+                    height: 48px;
+                    padding: 0 44px 0 42px;
+                    border-radius: 12px;
+                    border: 1.5px solid $gray_200;
+                    background: $gray_50;
+                    font-size: 14.5px;
+                    color: $navy;
+                    outline: none;
+                    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+
+                    &::placeholder {
+                        color: $gray_400;
+                    }
+
+                    &:hover:not(:focus) {
+                        border-color: $gray_300;
+                    }
+
+                    &:focus {
+                        background: $white;
+                        border-color: $navy;
+                        box-shadow: 0 0 0 4px rgba($navy, 0.08);
+                    }
+                }
+
+                &:focus-within .field_icon {
+                    color: $navy;
+                }
+
+                .toggle_eye_btn {
+                    position: absolute;
+                    right: 10px;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 8px;
+                    border: none;
+                    background: transparent;
+                    color: $gray_500;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 15px;
+                    cursor: pointer;
+                    transition: color 0.2s ease, background 0.2s ease;
+
+                    &:hover {
+                        background: $lightGreyBlue;
+                        color: $navy;
+                    }
+                }
+            }
+
+            &.has_error {
+                .input_with_icon {
+                    .field_icon {
+                        color: $festiveRed;
+                    }
+
+                    input {
+                        border-color: $festiveRed;
+                        background: rgba($festiveRed, 0.03);
+
+                        &:focus {
+                            box-shadow: 0 0 0 4px rgba($festiveRed, 0.1);
+                        }
+                    }
+                }
+            }
+
+            .error_msg {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: $festiveRed;
+
+                svg {
+                    font-size: 12px;
+                    flex-shrink: 0;
+                }
+            }
+        }
+
+        .login_utility_row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: -2px;
+
+            .remember_check {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 13.5px;
+                font-weight: 500;
+                color: $gray_600;
+                cursor: pointer;
+                user-select: none;
+
+                input {
+                    width: 16px;
+                    height: 16px;
+                    accent-color: $navy;
+                    cursor: pointer;
+                }
+            }
+
+            .forgot_pwd_btn {
+                font-family: $font-heading;
+                font-size: 13px;
+                font-weight: 700;
+                color: $navy;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: $deepGreen;
+                }
+            }
+        }
+
+        .login_submit_btn {
+            margin-top: 6px;
+            letter-spacing: 0.6px;
+        }
+    }
+
+    /* Customer Right Panel: New Customer Info Box */
+    .new_customer_card {
+        min-width: 0;
+        background:
+            radial-gradient(circle at 92% 10%, $gold_soft 0%, transparent 48%),
+            linear-gradient(155deg, $white 0%, $lightGreyBlue 100%);
+        border: 1px solid $gray_200;
+        border-top: 4px solid $gold;
+        border-radius: 24px;
+        padding: 36px 34px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 24px 52px -24px rgba($navy, 0.14);
+
+        .new_customer_badge {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: $white;
+            border: 1px solid $gray_200;
+            font-family: $font-heading;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: $deepGreen;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: clamp(22px, 2.4vw, 28px);
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: $navy;
+            margin-bottom: 12px;
+        }
+
+        .new_customer_desc {
+            font-size: 14px;
+            line-height: 1.72;
+            color: $gray_600;
+            margin-bottom: 24px;
+        }
+
+        .customer_perks_list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba($white, 0.88);
+            border: 1px solid $gray_200;
+            margin-bottom: 28px;
+
+            li {
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                font-size: 13px;
+                font-weight: 600;
+                color: $navy;
+                line-height: 1.5;
+
+                svg {
+                    color: $deepGreen;
+                    font-size: 14px;
+                    margin-top: 3px;
+                    flex-shrink: 0;
+                }
+            }
+        }
+
+        .new_customer_action {
+            margin-top: auto;
+        }
+    }
+
+    /* ================= ADMIN LOGIN VARIANT ================= */
+    &.is_admin_login {
+        background:
+            radial-gradient(circle at 18% 12%, rgba($navy, 0.09) 0%, transparent 42%),
+            radial-gradient(circle at 84% 88%, rgba($deepGreen, 0.1) 0%, transparent 45%),
+            linear-gradient(180deg, $lightGreyBlue 0%, $gray_50 100%);
+
+        .admin_centered_main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0 68px;
+
+            .sp_container {
+                width: 100%;
+            }
+        }
+
+        .auth_page_intro {
+            max-width: 560px;
+            margin-bottom: 28px;
+        }
+
+        .admin_kicker_pill {
+            background: $navy;
+            border-color: $navy;
+            color: $white;
+
+            svg {
+                color: $gold;
+                font-size: 12.5px;
+            }
+        }
+
+        .admin_login_card {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            border-top: 4px solid $navy;
+            box-shadow: 0 28px 60px -24px rgba($brand_deep, 0.22);
+
+            .admin_card_head {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+
+                .admin_shield_badge {
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 14px;
+                    background: linear-gradient(135deg, $navy 0%, $brand_deep 100%);
+                    color: $gold;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 20px;
+                    flex-shrink: 0;
+                    box-shadow: 0 10px 20px -8px rgba($navy, 0.45);
+                }
+
+                h2 {
+                    margin-bottom: 2px;
+                }
+            }
+
+            .admin_security_footer {
+                margin-top: 24px;
+                padding: 13px 15px;
+                border-radius: 12px;
+                background: $lightGreyBlue;
+                border: 1px solid $gray_200;
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                font-size: 12.5px;
+                line-height: 1.55;
+                color: $gray_600;
+
+                svg {
+                    color: $deepGreen;
+                    font-size: 14px;
+                    margin-top: 2px;
+                    flex-shrink: 0;
+                }
+            }
+        }
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+
+    @media (min-width: 1440px) {
+        .auth_body_section {
+            padding: 56px 0 92px;
+        }
+
+        .login_split_grid {
+            max-width: 1120px;
+            gap: 34px;
+        }
+
+        .login_form_card,
+        .new_customer_card {
+            padding: 40px 38px;
+        }
+    }
+
+    @media (max-width: 1199px) {
+        .login_split_grid {
+            gap: 24px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+
+        .login_form_card,
+        .new_customer_card {
+            padding: 30px 26px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        .auth_body_section {
+            padding: 36px 0 64px;
+        }
+
+        .login_split_grid {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 620px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .auth_page_intro {
+            margin-bottom: 28px;
+        }
+    }
+
+    @media (max-width: 640px) {
+
+        .login_form_card,
+        .new_customer_card {
+            padding: 26px 22px;
+            border-radius: 20px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .standalone_auth_bar {
+            padding: 12px 0;
+
+            .auth_brand_logo img {
+                height: 30px;
+                max-width: 132px;
+            }
+
+            .back_store_link {
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+        }
+
+        .auth_body_section {
+            padding: 26px 0 48px;
+        }
+
+        .auth_page_intro {
+            margin-bottom: 24px;
+
+            p {
+                font-size: 14px;
+            }
+        }
+
+        .login_form_card,
+        .new_customer_card {
+            padding: 22px 18px;
+            border-radius: 18px;
+        }
+
+        &.is_admin_login {
+            .admin_centered_main {
+                padding: 26px 0 48px;
+            }
+
+            .admin_login_card .admin_card_head {
+                gap: 12px;
+
+                .admin_shield_badge {
+                    width: 42px;
+                    height: 42px;
+                    font-size: 17px;
+                    border-radius: 12px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        .standalone_auth_bar .back_store_link span {
+            display: none;
+        }
+
+        .login_form_card,
+        .new_customer_card {
+            padding: 18px 14px;
+            border-radius: 16px;
+        }
+
+        .login_form_card {
+            .card_top_title {
+                margin-bottom: 20px;
+                padding-bottom: 14px;
+
+                h2 {
+                    font-size: 18px;
+                }
+            }
+
+            .form_field .input_with_icon input {
+                height: 44px;
+                font-size: 13px;
+                padding: 0 38px 0 36px;
+            }
+        }
+
+        .new_customer_card .customer_perks_list {
+            padding: 14px;
+            gap: 10px;
+
+            li {
+                font-size: 12.5px;
+            }
+        }
+
+        &.is_admin_login .admin_login_card {
+            .admin_card_head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .admin_security_footer {
+                padding: 10px 12px;
+                font-size: 11.5px;
+            }
+        }
+    }
+
+    @media (max-width: 280px) {
+        .login_form_card .login_utility_row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+    }
+}

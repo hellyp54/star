@@ -1,0 +1,9 @@
+// src\components\pages\UserPanel\HomePage\homePage.scss
+@use '../../../../styles/variable' as *;
+
+.home_page_container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: $white;
+}

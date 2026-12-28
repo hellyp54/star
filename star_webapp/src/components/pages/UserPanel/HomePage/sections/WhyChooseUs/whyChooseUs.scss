@@ -1,0 +1,401 @@
+// src\components\pages\UserPanel\HomePage\sections\WhyChooseUs\whyChooseUs.scss
+@use '../../../../../../styles/variable' as *;
+
+.why_bento_section {
+    padding: 108px 0;
+    background: $gray_50;
+    border-bottom: 1px solid $gray_200;
+    overflow-x: clip;
+
+    .why_intro_center {
+        max-width: 720px;
+        margin: 0 auto 56px;
+        text-align: center;
+
+        .minimal_label {
+            display: inline-block;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: $deepGreen;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: clamp(24px, 3.2vw, 42px);
+            font-weight: 800;
+            letter-spacing: -0.9px;
+            color: $navy;
+            margin-bottom: 14px;
+        }
+
+        p {
+            font-size: 15.5px;
+            color: $gray_600;
+            line-height: 1.75;
+        }
+    }
+
+    .why_interactive_layout {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 32px;
+        align-items: stretch;
+    }
+
+    .pillars_stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+
+        .pillar_row {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            grid-template-rows: auto auto;
+            grid-template-areas:
+                "icon meta"
+                "icon body";
+            column-gap: 18px;
+            row-gap: 4px;
+            align-items: start;
+            padding: 22px 24px;
+            border-radius: 20px;
+            background: $white;
+            border: 1.5px solid $gray_200;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+            .pillar_icon {
+                grid-area: icon;
+                width: 48px;
+                height: 48px;
+                border-radius: 14px;
+                background: $lightGreyBlue;
+                color: $navy;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                transition: all 0.28s ease;
+            }
+
+            .pillar_head_meta {
+                grid-area: meta;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+
+                .pillar_num {
+                    font-family: $font-heading;
+                    font-size: 12px;
+                    font-weight: 800;
+                    letter-spacing: 0.6px;
+                    color: $gray_400;
+                }
+
+                .pillar_stat_chip {
+                    padding: 4px 11px;
+                    border-radius: 999px;
+                    background: $gray_100;
+                    color: $gray_600;
+                    font-family: $font-heading;
+                    font-size: 11.5px;
+                    font-weight: 800;
+                    transition: all 0.25s ease;
+                }
+            }
+
+            .pillar_body {
+                grid-area: body;
+
+                h3 {
+                    font-size: 17px;
+                    font-weight: 700;
+                    color: $navy;
+                    margin-bottom: 6px;
+                    line-height: 1.35;
+                }
+
+                p {
+                    font-size: 13.5px;
+                    color: $gray_500;
+                    line-height: 1.65;
+                }
+            }
+
+            &:hover {
+                border-color: rgba($navy, 0.3);
+                transform: translateY(-2px);
+            }
+
+            &.active {
+                border-color: $navy;
+                background: $white;
+                box-shadow: 0 20px 40px -18px rgba($navy, 0.16);
+
+                .pillar_icon {
+                    background: $navy;
+                    color: $white;
+                }
+
+                .pillar_head_meta .pillar_stat_chip {
+                    background: $gold_soft;
+                    color: $navy;
+                }
+            }
+        }
+    }
+
+    .why_spotlight_panel {
+        border-radius: 26px;
+        background: linear-gradient(155deg, $white 0%, $lightGreyBlue 52%, $gold_soft 100%);
+        border: 1.5px solid $gray_200;
+        padding: 40px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: 0 24px 52px -22px rgba($navy, 0.14);
+
+        .spotlight_inner {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .spotlight_badge_row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            .big_icon {
+                width: 60px;
+                height: 60px;
+                border-radius: 18px;
+                background: $navy;
+                color: $white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 26px;
+                box-shadow: 0 12px 24px rgba($navy, 0.22);
+            }
+
+            .step_pill {
+                padding: 6px 14px;
+                border-radius: 999px;
+                background: $white;
+                border: 1px solid $gray_200;
+                font-family: $font-heading;
+                font-size: 12px;
+                font-weight: 700;
+                color: $navy;
+            }
+        }
+
+        .big_metric_display {
+            padding: 20px 0 10px;
+            border-bottom: 1px solid rgba($navy, 0.1);
+
+            strong {
+                display: block;
+                font-family: $font-heading;
+                font-size: clamp(32px, 4.5vw, 60px);
+                font-weight: 800;
+                line-height: 1;
+                letter-spacing: -2px;
+                color: $navy;
+                margin-bottom: 6px;
+            }
+
+            span {
+                font-size: 13px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: $deepGreen;
+            }
+        }
+
+        h3 {
+            font-size: 23px;
+            font-weight: 800;
+            color: $navy;
+        }
+
+        .spotlight_desc {
+            font-size: 15px;
+            line-height: 1.72;
+            color: $gray_600;
+        }
+
+        .proof_callout {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: rgba($white, 0.85);
+            border: 1px solid $gray_200;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: $navy;
+
+            svg {
+                color: $deepGreen;
+                font-size: 16px;
+                margin-top: 2px;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    @media (min-width: 1440px) {
+        padding: 124px 0;
+    }
+
+    @media (max-width: 1199px) {
+        .why_interactive_layout {
+            gap: 24px;
+        }
+
+        .why_spotlight_panel {
+            padding: 32px 28px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        padding: 84px 0;
+
+        .why_interactive_layout {
+            grid-template-columns: 1fr;
+        }
+
+        /* 2x2 Clean Card Grid on Tablet */
+        .pillars_stack {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+
+            .pillar_row {
+                grid-template-columns: 44px 1fr;
+                grid-template-areas:
+                    "icon meta"
+                    "body body";
+                column-gap: 12px;
+                row-gap: 14px;
+                align-items: center;
+                padding: 20px;
+
+                .pillar_icon {
+                    width: 44px;
+                    height: 44px;
+                    font-size: 18px;
+                    border-radius: 12px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 991px) {
+        .why_intro_center {
+            margin-bottom: 40px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        padding: 68px 0;
+
+        .pillars_stack {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        padding: 56px 0;
+
+        .pillars_stack .pillar_row {
+            padding: 18px 16px;
+            border-radius: 18px;
+
+            .pillar_body h3 {
+                font-size: 16px;
+            }
+        }
+
+        .why_spotlight_panel {
+            padding: 24px 18px;
+            border-radius: 20px;
+
+            h3 {
+                font-size: 19px;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        padding: 44px 0;
+
+        .pillars_stack .pillar_row {
+            padding: 15px 13px;
+            row-gap: 10px;
+
+            .pillar_icon {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .pillar_body {
+                h3 {
+                    font-size: 15px;
+                }
+
+                p {
+                    font-size: 12.5px;
+                }
+            }
+        }
+
+        .why_spotlight_panel {
+            padding: 18px 14px;
+
+            .spotlight_badge_row .big_icon {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+
+            .big_metric_display strong {
+                font-size: 30px;
+                letter-spacing: -1px;
+            }
+
+            .proof_callout {
+                padding: 12px;
+                font-size: 12.5px;
+            }
+        }
+    }
+
+    @media (max-width: 280px) {
+        .why_intro_center p {
+            font-size: 13.5px;
+        }
+
+        .why_spotlight_panel {
+            padding: 14px 12px;
+
+            h3 {
+                font-size: 17px;
+            }
+        }
+    }
+}

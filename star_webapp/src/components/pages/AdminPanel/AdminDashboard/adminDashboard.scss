@@ -1,0 +1,590 @@
+// src\components\pages\AdminPanel\AdminDashboard\adminDashboard.scss
+@use '../../../../styles/variable' as *;
+
+.admin_dashboard_wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+
+    .dash_welcome_bar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+
+        h2 {
+            font-size: clamp(20px, 2.4vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: $navy;
+            margin-bottom: 4px;
+        }
+
+        p {
+            font-size: 14px;
+            color: $gray_500;
+        }
+
+        .dash_period_control {
+            min-width: 195px;
+        }
+    }
+
+    /* 4-Column KPI Grid */
+    .dash_kpi_grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+
+        .kpi_card {
+            min-width: 0;
+            background: $white;
+            border: 1px solid $gray_200;
+            border-radius: 18px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: 0 12px 28px -20px rgba($navy, 0.14);
+            transition: transform 0.22s ease, border-color 0.22s ease;
+
+            &:hover {
+                transform: translateY(-3px);
+                border-color: rgba($navy, 0.28);
+            }
+
+            .kpi_top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                margin-bottom: 8px;
+
+                .kpi_ico {
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 12px;
+                    background: $lightGreyBlue;
+                    color: $navy;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 17px;
+                }
+
+                .kpi_trend {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    padding: 4px 9px;
+                    border-radius: 999px;
+                    background: rgba($deepGreen, 0.1);
+                    color: $deepGreen;
+                    font-family: $font-heading;
+                    font-size: 11px;
+                    font-weight: 800;
+                }
+            }
+
+            &.tone_green .kpi_top .kpi_ico {
+                background: rgba($deepGreen, 0.12);
+                color: $deepGreen;
+            }
+
+            &.tone_gold .kpi_top .kpi_ico {
+                background: $gold_soft;
+                color: $navy;
+            }
+
+            .kpi_label {
+                font-size: 12.5px;
+                font-weight: 600;
+                color: $gray_500;
+            }
+
+            .kpi_value {
+                font-family: $font-heading;
+                font-size: clamp(22px, 2.2vw, 28px);
+                font-weight: 800;
+                letter-spacing: -0.6px;
+                color: $navy;
+            }
+        }
+    }
+
+    /* Shared Panel Card */
+    .dash_panel_card {
+        min-width: 0;
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 20px;
+        padding: 24px 26px;
+        box-shadow: 0 14px 32px -22px rgba($navy, 0.12);
+
+        .panel_head {
+            margin-bottom: 22px;
+
+            &.with_filters {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            h3 {
+                font-size: 17px;
+                font-weight: 800;
+                color: $navy;
+                margin-bottom: 2px;
+            }
+
+            small {
+                font-size: 12.5px;
+                color: $gray_500;
+            }
+        }
+    }
+
+    /* Analytics 2-Column Grid */
+    .dash_analytics_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+        gap: 20px;
+    }
+
+    /* Zero-Dependency Responsive Bar Chart */
+    .css_bar_chart {
+        height: 230px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 24px 8px 4px;
+        border-bottom: 1px solid $gray_200;
+
+        .chart_col {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+
+            .bar_track {
+                flex: 1;
+                width: 100%;
+                max-width: 44px;
+                background: $lightGreyBlue;
+                border-radius: 10px 10px 4px 4px;
+                display: flex;
+                align-items: flex-end;
+                overflow: visible;
+                position: relative;
+
+                .bar_fill {
+                    width: 100%;
+                    border-radius: 10px 10px 4px 4px;
+                    background: linear-gradient(180deg, $navy 0%, $deepGreen 100%);
+                    position: relative;
+                    transition: filter 0.2s ease;
+
+                    &:hover {
+                        filter: brightness(1.12);
+                    }
+
+                    .bar_tooltip {
+                        position: absolute;
+                        top: -22px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        font-family: $font-heading;
+                        font-size: 10.5px;
+                        font-weight: 800;
+                        color: $navy;
+                        white-space: nowrap;
+                    }
+                }
+            }
+
+            .bar_label {
+                font-family: $font-heading;
+                font-size: 11.5px;
+                font-weight: 700;
+                color: $gray_500;
+            }
+        }
+    }
+
+    /* Top Categories Progress Bars */
+    .category_bars_list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .cat_progress_item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+
+            .cat_meta_row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                font-size: 13px;
+
+                strong {
+                    font-family: $font-heading;
+                    color: $navy;
+                }
+
+                span {
+                    font-weight: 700;
+                    color: $deepGreen;
+                    white-space: nowrap;
+                }
+            }
+
+            .progress_rail {
+                width: 100%;
+                height: 8px;
+                border-radius: 999px;
+                background: $lightGreyBlue;
+                overflow: hidden;
+
+                .progress_bar {
+                    height: 100%;
+                    border-radius: 999px;
+                    background: linear-gradient(90deg, $navy 0%, $gold 100%);
+                }
+            }
+
+            small {
+                font-size: 11.5px;
+                color: $gray_400;
+            }
+        }
+    }
+
+    /* Status Filter Pills */
+    .status_filter_pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        .status_tab_btn {
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1px solid $gray_200;
+            background: $gray_50;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            color: $navy;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: $lightGreyBlue;
+            }
+
+            &.active {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+            }
+        }
+    }
+
+    /* Responsive Orders Table */
+    .orders_table_scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+
+        .admin_orders_table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+
+            th {
+                text-align: left;
+                padding: 12px 14px;
+                background: $lightGreyBlue;
+                font-family: $font-heading;
+                font-size: 11px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.7px;
+                color: $navy;
+                border-bottom: 1px solid $gray_200;
+
+                &:first-child {
+                    border-radius: 10px 0 0 10px;
+                }
+
+                &:last-child {
+                    border-radius: 0 10px 10px 0;
+                }
+            }
+
+            td {
+                padding: 14px;
+                border-bottom: 1px solid $gray_100;
+                font-size: 13.5px;
+                color: $gray_700;
+                vertical-align: middle;
+            }
+
+            tbody tr:hover {
+                background: rgba($lightGreyBlue, 0.35);
+            }
+
+            .align_right {
+                text-align: right;
+            }
+
+            .nowrap_cell {
+                white-space: nowrap;
+            }
+
+            .order_id_txt {
+                font-family: $font-heading;
+                color: $navy;
+            }
+
+            .cust_cell,
+            .prod_cell {
+                strong {
+                    display: block;
+                    font-family: $font-heading;
+                    font-size: 13.5px;
+                    color: $navy;
+                }
+
+                span {
+                    font-size: 11.5px;
+                    color: $gray_500;
+                }
+            }
+
+            .order_status_pill {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 999px;
+                font-family: $font-heading;
+                font-size: 11px;
+                font-weight: 800;
+                white-space: nowrap;
+
+                &.status_proof_pending {
+                    background: $gold_soft;
+                    color: $navy;
+                }
+
+                &.status_processing {
+                    background: rgba($navy, 0.1);
+                    color: $navy;
+                }
+
+                &.status_shipped {
+                    background: $lightGreyBlue;
+                    color: $navy;
+                }
+
+                &.status_delivered {
+                    background: rgba($deepGreen, 0.14);
+                    color: $deepGreen;
+                }
+            }
+
+            .table_view_btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 6px 12px;
+                border-radius: 8px;
+                border: 1px solid $gray_200;
+                background: $white;
+                color: $navy;
+                font-family: $font-heading;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                }
+            }
+
+            .empty_row_cell {
+                text-align: center;
+                padding: 32px;
+                color: $gray_400;
+            }
+        }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1199px) {
+        .dash_kpi_grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .dash_analytics_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (max-width: 575px) {
+        gap: 18px;
+
+        .dash_welcome_bar .dash_period_control {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .dash_kpi_grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+
+            .kpi_card {
+                padding: 16px 18px;
+            }
+        }
+
+        .dash_panel_card {
+            padding: 18px 16px;
+            border-radius: 16px;
+        }
+
+        .css_bar_chart {
+            height: 190px;
+            gap: 8px;
+        }
+    }
+
+    @media (max-width: 320px) {
+        .dash_panel_card {
+            padding: 14px 12px;
+        }
+
+        .css_bar_chart .chart_col .bar_track .bar_fill .bar_tooltip {
+            font-size: 9px;
+        }
+    }
+}
+
+/* Order Review Modal Body */
+.admin_order_modal_body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    .order_modal_grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 16px;
+        border-radius: 14px;
+        background: $gray_50;
+        border: 1px solid $gray_200;
+
+        >div {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+
+            span {
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.6px;
+                color: $gray_400;
+            }
+
+            strong {
+                font-family: $font-heading;
+                font-size: 13.5px;
+                color: $navy;
+            }
+
+            &.full_span {
+                grid-column: 1 / -1;
+                padding-top: 10px;
+                border-top: 1px solid $gray_200;
+            }
+
+            &.total_row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+
+                strong {
+                    font-size: 18px;
+                    color: $deepGreen;
+                }
+            }
+        }
+    }
+
+    .quick_status_actions {
+        .quick_lbl {
+            display: block;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 800;
+            color: $navy;
+            margin-bottom: 10px;
+        }
+
+        .stage_btns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+
+            button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                border: 1.5px solid $gray_200;
+                background: $white;
+                color: $navy;
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $lightGreyBlue;
+                }
+
+                &.active {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 575px) {
+
+        .order_modal_grid,
+        .quick_status_actions .stage_btns {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

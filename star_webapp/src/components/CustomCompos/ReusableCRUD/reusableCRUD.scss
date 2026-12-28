@@ -1,0 +1,983 @@
+/*
+--> Reference Showcase: Common Theme Badges & Image Classes
+1. Badge:
+    - className="sp_badge sp_badge_navy" ==> Primary Navy
+    - className="sp_badge sp_badge_green" ==> Active / Success
+    - className="sp_badge sp_badge_red" ==> Inactive / Danger
+    - className="sp_badge sp_badge_gold" ==> Scheduled / Warning
+    - className="sp_badge sp_badge_blue" ==> Category / Info
+    - className="sp_badge sp_badge_gray" ==> Neutral / Draft
+    - className="sp_badge sp_badge_outline_navy" ==> Outlined Navy
+    - className="sp_badge sp_badge_code" ==> STAR10 / SKU
+
+2. Table Thumbnail Image Classes
+    - "Small square" ==> className="crud_img_table_sm"
+    - "Small round avatar" ==> className="crud_img_table_sm crud_img_round"
+    - "Medium product thumb" ==>  className="crud_img_table_md"
+    - "Wide banner thumb" ==> className="crud_img_table_banner"
+
+3. View Modal Image Classes
+    - "User / small preview" ==> className="crud_img_view_sm"
+    - "Round user preview" ==> className="crud_img_view_sm crud_img_round"
+    - "Product medium preview" ==> className="crud_img_view_md"
+    - "Full width background / banner preview" ==> className="crud_img_view_full"
+*/
+
+// src\components\CustomCompos\ReusableCRUD\reusableCRUD.scss
+@use '../../../styles/variable' as *;
+
+/* =========================================================================
+   COMMON REUSABLE THEME BADGES (Use Directly in Any CRUD / Admin Page)
+   ========================================================================= */
+.sp_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-family: $font-heading;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+
+    &.sp_badge_navy {
+        background: $navy;
+        color: $white;
+    }
+
+    &.sp_badge_gold {
+        background: $gold_soft;
+        color: $navy;
+        border: 1px solid rgba($gold, 0.55);
+    }
+
+    &.sp_badge_green {
+        background: rgba($deepGreen, 0.14);
+        color: $deepGreen;
+    }
+
+    &.sp_badge_red {
+        background: rgba($festiveRed, 0.12);
+        color: $festiveRed;
+    }
+
+    &.sp_badge_blue {
+        background: $lightGreyBlue;
+        color: $navy;
+    }
+
+    &.sp_badge_gray {
+        background: $gray_200;
+        color: $gray_700;
+    }
+
+    &.sp_badge_outline_navy {
+        background: $white;
+        color: $navy;
+        border: 1px solid rgba($navy, 0.35);
+    }
+
+    &.sp_badge_code {
+        border-radius: 7px;
+        background: $lightGreyBlue;
+        border: 1px dashed rgba($navy, 0.38);
+        color: $navy;
+        letter-spacing: 0.7px;
+    }
+}
+
+/* =========================================================================
+   COMMON REUSABLE IMAGE CLASSES (Table Thumbnails & View Modal Previews)
+   ========================================================================= */
+.crud_img_table_sm {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid $gray_200;
+    background: $lightGreyBlue;
+    display: block;
+    flex-shrink: 0;
+}
+
+.crud_img_table_md {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid $gray_200;
+    background: $lightGreyBlue;
+    display: block;
+    flex-shrink: 0;
+}
+
+.crud_img_table_banner {
+    width: 104px;
+    height: 52px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid $gray_200;
+    background: $lightGreyBlue;
+    display: block;
+    flex-shrink: 0;
+}
+
+.crud_img_view_sm {
+    width: 112px;
+    height: 112px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1.5px solid $gray_200;
+    background: $white;
+    display: block;
+}
+
+.crud_img_view_md {
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 1.5px solid $gray_200;
+    background: $white;
+    display: block;
+}
+
+.crud_img_view_full {
+    width: 100%;
+    max-height: 300px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1.5px solid $gray_200;
+    background: $white;
+    display: block;
+}
+
+.crud_img_round {
+    border-radius: 50% !important;
+}
+
+/* =========================================================================
+   REUSABLE CRUD LAYOUT
+   ========================================================================= */
+.reusable_crud_wrapper {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .crud_top_bar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+
+        .crud_heading_col {
+            min-width: 0;
+
+            h1 {
+                font-size: clamp(22px, 2.5vw, 28px);
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                color: $navy;
+                margin-bottom: 4px;
+            }
+
+            p {
+                font-size: 13.5px;
+                color: $gray_500;
+                line-height: 1.5;
+            }
+        }
+    }
+
+    /* Search & Filter Toolbar */
+    .crud_toolbar_card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: $white;
+        border: 1px solid $gray_200;
+
+        .crud_search_box {
+            flex: 1 1 240px;
+            min-width: 0;
+            height: 42px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 1.5px solid $gray_200;
+            background: $gray_50;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+
+            &:focus-within {
+                background: $white;
+                border-color: $navy;
+            }
+
+            .s_ico {
+                font-size: 13px;
+                color: $gray_400;
+                flex-shrink: 0;
+            }
+
+            input {
+                flex: 1;
+                width: 100%;
+                min-width: 0;
+                border: none;
+                background: transparent;
+                outline: none;
+                font-size: 13.5px;
+                color: $navy;
+
+                &::placeholder {
+                    color: $gray_400;
+                }
+            }
+
+            .clear_btn {
+                border: none;
+                background: transparent;
+                color: $gray_400;
+                cursor: pointer;
+                display: inline-flex;
+                font-size: 12px;
+
+                &:hover {
+                    color: $navy;
+                }
+            }
+        }
+
+        .crud_status_pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+
+            .status_pill_btn {
+                padding: 7px 13px;
+                border-radius: 999px;
+                border: 1px solid $gray_200;
+                background: $gray_50;
+                font-family: $font-heading;
+                font-size: 12px;
+                font-weight: 700;
+                color: $navy;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $lightGreyBlue;
+                }
+
+                &.active {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                }
+            }
+        }
+
+        .crud_count_badge {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: $lightGreyBlue;
+            font-size: 12px;
+            color: $gray_600;
+            white-space: nowrap;
+
+            strong {
+                color: $navy;
+                font-family: $font-heading;
+            }
+        }
+    }
+
+    .sr_no_chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 24px;
+        padding: 0 7px;
+        border-radius: 7px;
+        background: $lightGreyBlue;
+        font-family: $font-heading;
+        font-size: 11.5px;
+        font-weight: 800;
+        color: $navy;
+    }
+
+    .crud_table_card {
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 14px 32px -24px rgba($navy, 0.14);
+
+        .crud_table_scroll {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: visible;
+            -webkit-overflow-scrolling: touch;
+            &::-webkit-scrollbar {
+                height: 8px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: $gray_100;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: $gray_300;
+                border-radius: 999px;
+
+                &:hover {
+                    background: rgba($navy, 0.45);
+                }
+            }
+        }
+
+        .crud_data_table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+
+            th {
+                text-align: left;
+                padding: 14px 16px;
+                background: $lightGreyBlue;
+                border-bottom: 1px solid $gray_200;
+                font-family: $font-heading;
+                font-size: 11px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.7px;
+                color: $navy;
+                white-space: nowrap;
+
+                &.sr_col {
+                    width: 68px;
+                    min-width: 68px;
+                    text-align: center;
+                }
+
+                &.sticky_actions_col {
+                    position: sticky;
+                    right: 0;
+                    z-index: 4;
+                    background: $lightGreyBlue;
+                    border-left: 1px solid $gray_200;
+                    // box-shadow: -6px 0 12px -8px rgba($navy, 0.16);
+                    min-width: 126px;
+                }
+            }
+
+            td {
+                padding: 15px 16px;
+                background: $white;
+                border-bottom: 1px solid $gray_100;
+                font-size: 13.5px;
+                color: $gray_700;
+                vertical-align: middle;
+                transition: background 0.16s ease;
+
+                &.sr_col {
+                    text-align: center;
+                }
+
+                &.sticky_actions_col {
+                    position: sticky;
+                    right: 0;
+                    z-index: 2;
+                    background: $white;
+                    border-left: 1px solid $gray_100;
+                    // box-shadow: -6px 0 12px -8px rgba($navy, 0.14);
+                    white-space: nowrap;
+                }
+            }
+
+            tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+            tbody tr:hover td {
+                background: $gray_50;
+
+                &.sticky_actions_col {
+                    background: $gray_50;
+                }
+            }
+
+            .align_right {
+                text-align: right;
+            }
+
+            .crud_row_actions {
+                display: inline-flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 6px;
+
+                .act_btn {
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 9px;
+                    border: 1px solid $gray_200;
+                    background: $white;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 13px;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+
+                    &.view_btn {
+                        color: $navy;
+
+                        &:hover {
+                            background: $navy;
+                            border-color: $navy;
+                            color: $white;
+                        }
+                    }
+
+                    &.edit_btn {
+                        color: $deepGreen;
+
+                        &:hover {
+                            background: $deepGreen;
+                            border-color: $deepGreen;
+                            color: $white;
+                        }
+                    }
+
+                    &.del_btn {
+                        color: $festiveRed;
+
+                        &:hover {
+                            background: $festiveRed;
+                            border-color: $festiveRed;
+                            color: $white;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* Responsive Mobile Cards (<= 991px) */
+    .crud_mobile_cards {
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+
+        .crud_mobile_card {
+            background: $white;
+            border: 1px solid $gray_200;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 26px -20px rgba($navy, 0.14);
+
+            .mobile_card_sr_bar {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 11px 16px;
+                background: $lightGreyBlue;
+                border-bottom: 1px solid $gray_200;
+
+                .sr_item_title {
+                    font-family: $font-heading;
+                    font-size: 13.5px;
+                    font-weight: 800;
+                    color: $navy;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+
+            .mobile_card_fields {
+                padding: 16px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+
+                .m_field_row {
+                    min-width: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 3px;
+
+                    .m_lbl {
+                        font-family: $font-heading;
+                        font-size: 10px;
+                        font-weight: 800;
+                        text-transform: uppercase;
+                        letter-spacing: 0.6px;
+                        color: $gray_400;
+                    }
+
+                    .m_val {
+                        font-size: 13px;
+                        color: $navy;
+                        overflow-wrap: break-word;
+                    }
+                }
+            }
+
+            .mobile_card_actions {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+                border-top: 1px solid $gray_200;
+                background: $gray_50;
+
+                .m_act_btn {
+                    padding: 11px 8px;
+                    border: none;
+                    border-right: 1px solid $gray_200;
+                    background: transparent;
+                    font-family: $font-heading;
+                    font-size: 12px;
+                    font-weight: 700;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    cursor: pointer;
+                    transition: background 0.18s ease;
+
+                    &:last-child {
+                        border-right: none;
+                    }
+
+                    &.view_btn {
+                        color: $navy;
+
+                        &:hover {
+                            background: $lightGreyBlue;
+                        }
+                    }
+
+                    &.edit_btn {
+                        color: $deepGreen;
+
+                        &:hover {
+                            background: rgba($deepGreen, 0.1);
+                        }
+                    }
+
+                    &.del_btn {
+                        color: $festiveRed;
+
+                        &:hover {
+                            background: rgba($festiveRed, 0.1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .crud_empty_state {
+        padding: 48px 24px;
+        border-radius: 20px;
+        background: $white;
+        border: 1px solid $gray_200;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        .empty_ico {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: $lightGreyBlue;
+            color: $navy;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: $navy;
+        }
+
+        p {
+            font-size: 13.5px;
+            color: $gray_500;
+            margin-bottom: 6px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        .crud_table_card {
+            display: none;
+        }
+
+        .crud_mobile_cards {
+            display: flex;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .crud_toolbar_card {
+            padding: 12px 14px;
+        }
+
+        .crud_mobile_cards .crud_mobile_card .mobile_card_fields {
+            grid-template-columns: minmax(0, 1fr);
+            padding: 14px;
+        }
+    }
+
+    @media (max-width: 320px) {
+        .crud_mobile_cards .crud_mobile_card .mobile_card_actions {
+            grid-template-columns: minmax(0, 1fr);
+
+            .m_act_btn {
+                border-right: none;
+                border-bottom: 1px solid $gray_200;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+        }
+    }
+}
+
+/* =========================================================================
+   ADD / EDIT FORM GRID (1, Equal 2, Asymmetric 2 & 3 COLUMNS)
+   ========================================================================= */
+.crud_modal_form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .crud_req_note {
+        font-size: 12.5px;
+        color: $gray_500;
+
+        .req_star {
+            color: $festiveRed;
+            font-weight: 800;
+        }
+    }
+
+    .crud_fields_grid {
+        display: grid;
+        gap: 16px;
+        width: 100%;
+
+        &.cols_1 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        &.cols_2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &.cols_2_wide_left {
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
+        }
+
+        &.cols_2_wide_right {
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.55fr);
+        }
+
+        &.cols_3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .crud_form_field {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        &.span_2 {
+            grid-column: span 2;
+        }
+
+        &.span_3 {
+            grid-column: span 3;
+        }
+
+        &.span_full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-family: $font-heading;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: $navy;
+
+            .req_star {
+                color: $festiveRed;
+            }
+        }
+
+        input:not([type="checkbox"]):not(.sp_dp_input),
+        textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 10px;
+            border: 1.5px solid $gray_200;
+            background: $gray_50;
+            font-size: 13.5px;
+            color: $navy;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+
+            &::placeholder {
+                color: $gray_400;
+            }
+
+            &:focus {
+                background: $white;
+                border-color: $navy;
+                box-shadow: 0 0 0 3px rgba($navy, 0.08);
+            }
+        }
+
+        input:not([type="checkbox"]):not(.sp_dp_input) {
+            height: 44px;
+        }
+
+        &.is_readonly_field {
+
+            input:disabled,
+            textarea:disabled {
+                background: $lightGreyBlue;
+                color: $gray_600;
+                border-color: $gray_200;
+                cursor: not-allowed;
+            }
+        }
+
+        .crud_checkbox_label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+
+            input {
+                width: 16px;
+                height: 16px;
+                accent-color: $navy;
+            }
+        }
+
+        .field_hint {
+            font-size: 11.5px;
+            color: $gray_400;
+        }
+
+        &.has_error {
+
+            input:not([type="checkbox"]):not(.sp_dp_input),
+            textarea {
+                border-color: $festiveRed;
+                background: rgba($festiveRed, 0.03);
+            }
+        }
+
+        .field_error_msg {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: $festiveRed;
+
+            svg {
+                font-size: 11px;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    @media (max-width: 991px) {
+        .crud_fields_grid {
+
+            &.cols_3,
+            &.cols_2_wide_left,
+            &.cols_2_wide_right {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .crud_form_field.span_3 {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .crud_fields_grid {
+
+            &.cols_2,
+            &.cols_2_wide_left,
+            &.cols_2_wide_right,
+            &.cols_3 {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 14px;
+            }
+        }
+
+        .crud_form_field {
+
+            &.span_2,
+            &.span_3 {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        .crud_form_field input:not([type="checkbox"]):not(.sp_dp_input) {
+            height: 40px;
+            font-size: 13px;
+        }
+    }
+}
+
+/* =========================================================================
+   VIEW DETAILS MODAL GRID (1, Equal 2, Asymmetric 2 & 3 COLUMNS)
+   ========================================================================= */
+.crud_view_details_grid {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+
+    &.cols_1 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    &.cols_2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &.cols_2_wide_left {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
+    }
+
+    &.cols_2_wide_right {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.55fr);
+    }
+
+    &.cols_3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .view_detail_cell {
+        min-width: 0;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: $gray_50;
+        border: 1px solid $gray_200;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        &.span_2 {
+            grid-column: span 2;
+        }
+
+        &.span_3 {
+            grid-column: span 3;
+        }
+
+        &.span_full {
+            grid-column: 1 / -1;
+        }
+
+        .view_lbl {
+            font-family: $font-heading;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: $gray_400;
+        }
+
+        .view_val {
+            font-family: $font-heading;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: $navy;
+            line-height: 1.5;
+            overflow-wrap: break-word;
+        }
+    }
+
+    @media (max-width: 991px) {
+
+        &.cols_3,
+        &.cols_2_wide_left,
+        &.cols_2_wide_right {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .view_detail_cell.span_3 {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 575px) {
+
+        &.cols_2,
+        &.cols_2_wide_left,
+        &.cols_2_wide_right,
+        &.cols_3 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .view_detail_cell {
+
+            &.span_2,
+            &.span_3 {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        .view_detail_cell {
+            padding: 10px 12px;
+
+            .view_val {
+                font-size: 12.5px;
+            }
+        }
+    }
+}
+
+.crud_delete_copy {
+    font-size: 14px;
+    line-height: 1.65;
+    color: $gray_700;
+
+    strong {
+        color: $navy;
+    }
+}

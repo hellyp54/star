@@ -1,0 +1,98 @@
+// src\components\pages\UserPanel\LandingPage\Timeline\timeline.scss
+@use '../../../../../styles/variable' as *;
+@use 'sass:color';
+
+.timeline_section {
+    background: transparent; // Rely on wrapper background
+    text-align: left;
+
+    .section_title {
+        text-align: left;
+
+        &::after {
+            margin: 16px 0 0;
+        }
+
+        // Align line left
+    }
+
+    .deadline_badge {
+        display: inline-block;
+        background: $white;
+        color: $festiveRed;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 800;
+        font-size: 18px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 20px rgba($festiveRed, 0.1);
+        border: 2px solid rgba($festiveRed, 0.1);
+
+        span {
+            color: $navy;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+    }
+
+    .timeline_track {
+        display: flex;
+        flex-direction: column; // Switched to vertical to fit side column
+        gap: 30px;
+        padding-left: 20px;
+        position: relative;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 52px; // Aligns with the vertical circles
+            right: auto;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, $festiveRed 50%, $gray_300 50%); // Festive line
+            background-size: 100% 20px;
+            z-index: 1;
+        }
+
+        .time_step {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: row; // Horizontal item alignment
+            align-items: center;
+            width: 100%;
+            gap: 24px;
+
+            .step_num {
+                width: 64px;
+                height: 64px;
+                background: $navy;
+                color: $gold;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+                font-weight: 800;
+                flex-shrink: 0;
+                border: 6px solid $gray_50; // Match page background
+                box-shadow: 0 4px 15px rgba($navy, 0.15);
+                transition: transform 0.3s;
+            }
+
+            &:hover .step_num {
+                transform: scale(1.1);
+                background: $festiveRed;
+                color: $white;
+            }
+
+            .step_text {
+                font-weight: 700;
+                font-size: 18px;
+                color: $navy;
+            }
+        }
+    }
+};

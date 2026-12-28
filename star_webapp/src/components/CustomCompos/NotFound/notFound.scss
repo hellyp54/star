@@ -1,0 +1,277 @@
+// src\components\CustomCompos\NotFound\notFound.scss
+@use '../../../styles/variable' as *;
+
+.not_found_wrapper {
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 36px 20px;
+    font-family: $font-family;
+    background:
+        radial-gradient(circle at 12% 18%, rgba($gold, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba($deepGreen, 0.14) 0%, transparent 45%),
+        $lightGreyBlue;
+
+    .not_found_card {
+        width: 100%;
+        max-width: 768px;
+        background: $white;
+        border: 1px solid $gray_200;
+        border-top: 4px solid $gold;
+        border-radius: 26px;
+        padding: 44px 38px 36px;
+        text-align: center;
+        box-shadow: 0 24px 56px -14px rgba($brand_deep, 0.14);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .icon_badge {
+            width: 74px;
+            height: 74px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, $navy 0%, $brand_deep 100%);
+            color: $gold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 14px 28px rgba($navy, 0.25);
+            margin-bottom: 18px;
+        }
+
+        .error_code {
+            margin: 0 0 8px;
+            font-family: $font-heading;
+            font-size: 88px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -3.5px;
+            background: linear-gradient(135deg, $navy 0%, $deepGreen 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .error_title {
+            margin: 0 0 10px;
+            font-family: $font-heading;
+            font-size: 25px;
+            font-weight: 800;
+            color: $navy;
+            letter-spacing: -0.4px;
+        }
+
+        .error_desc {
+            margin: 0 0 28px;
+            font-size: 15px;
+            line-height: 1.65;
+            color: $gray_500;
+            max-width: 575px;
+        }
+
+        .not_found_actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .quick_links_section {
+            width: 100%;
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid $gray_200;
+
+            .quick_links_title {
+                display: block;
+                font-family: $font-heading;
+                font-size: 11px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.85px;
+                color: $gray_400;
+                margin-bottom: 14px;
+            }
+
+            .quick_links_grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+
+                .quick_link_chip {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    padding: 11px 14px;
+                    border-radius: 12px;
+                    border: 1px solid $gray_200;
+                    background: $lightGreyBlue;
+                    color: $navy;
+                    font-family: $font-heading;
+                    font-size: 13px;
+                    font-weight: 700;
+                    cursor: pointer;
+                    overflow-wrap: anywhere;
+                    transition: all 0.22s ease;
+
+                    .chip_icon {
+                        display: flex;
+                        align-items: center;
+                        color: $deepGreen;
+                        font-size: 14px;
+                        flex-shrink: 0;
+                        transition: color 0.22s ease;
+                    }
+
+                    &:hover {
+                        background: $navy;
+                        border-color: $navy;
+                        color: $white;
+                        transform: translateY(-2px);
+                        box-shadow: 0 10px 20px rgba($navy, 0.2);
+
+                        .chip_icon {
+                            color: $white;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .brand_star_icon {
+        color: $gold;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+
+    .brand_logo_wrapper {
+        width: 100%;
+        height: 40px;
+        margin-bottom: 20px;
+        cursor: pointer;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    @media (max-width: 767px) {
+        padding: 24px 16px;
+
+        .not_found_card {
+            padding: 34px 24px 28px;
+            border-radius: 22px;
+
+            .icon_badge {
+                width: 64px;
+                height: 64px;
+                font-size: 26px;
+                border-radius: 18px;
+            }
+
+            .error_code {
+                font-size: 70px;
+                letter-spacing: -2.5px;
+            }
+
+            .error_title {
+                font-size: 22px;
+            }
+
+            .error_desc {
+                font-size: 14px;
+                margin-bottom: 24px;
+            }
+        }
+    }
+
+    @media (max-width: 640px) {
+        .not_found_card .quick_links_section .quick_links_grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 575px) {
+        padding: 16px 12px;
+
+        .not_found_card {
+            padding: 26px 18px 22px;
+            border-radius: 18px;
+
+            .icon_badge {
+                width: 56px;
+                height: 56px;
+                font-size: 22px;
+                margin-bottom: 14px;
+            }
+
+            .error_code {
+                font-size: 58px;
+            }
+
+            .error_title {
+                font-size: 19px;
+            }
+
+            .error_desc {
+                font-size: 13.5px;
+                margin-bottom: 22px;
+            }
+
+            .not_found_actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        padding: 12px 8px;
+
+        .not_found_card {
+            padding: 20px 14px 18px;
+            border-radius: 16px;
+
+            .brand_logo_wrapper {
+                height: 30px;
+                margin-bottom: 14px;
+            }
+
+            .error_code {
+                font-size: 46px;
+                letter-spacing: -1.5px;
+            }
+
+            .error_title {
+                font-size: 17px;
+            }
+
+            .quick_links_section .quick_links_grid .quick_link_chip {
+                padding: 10px;
+                font-size: 12px;
+            }
+        }
+    }
+
+    @media (max-width: 280px) {
+        .not_found_card {
+            padding: 16px 10px;
+
+            .error_code {
+                font-size: 40px;
+            }
+
+            .error_desc {
+                font-size: 12.5px;
+            }
+        }
+    }
+}

@@ -1,0 +1,342 @@
+// src\components\pages\UserPanel\HomePage\sections\OffersSlider\offersSlider.scss
+@use '../../../../../../styles/variable' as *;
+
+.home_offers_slider_section {
+    padding: 84px 0;
+    background: linear-gradient(180deg, $lightGreyBlue 0%, $gray_50 100%);
+    border-bottom: 1px solid $gray_200;
+    overflow-x: clip;
+
+    .offers_slider_head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 32px;
+
+        .head_copy {
+            min-width: 0;
+
+            .minimal_label {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-family: $font-heading;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: 1.3px;
+                text-transform: uppercase;
+                color: $deepGreen;
+                margin-bottom: 8px;
+            }
+
+            h2 {
+                font-size: clamp(24px, 3vw, 38px);
+                font-weight: 800;
+                letter-spacing: -0.8px;
+                color: $navy;
+            }
+        }
+
+        .slider_nav_controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            button {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                border: 1px solid $gray_200;
+                background: $white;
+                color: $navy;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 13px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: $navy;
+                    border-color: $navy;
+                    color: $white;
+                }
+
+                &.swiper-button-disabled {
+                    opacity: 0.4;
+                    cursor: not-allowed;
+                }
+            }
+        }
+    }
+
+    .sp_offers_swiper {
+        padding-bottom: 42px;
+
+        .swiper-slide {
+            height: auto;
+        }
+
+        .swiper-pagination-bullet {
+            width: 8px;
+            height: 8px;
+            background: $gray_300;
+            opacity: 1;
+            transition: all 0.22s ease;
+
+            &.swiper-pagination-bullet-active {
+                width: 24px;
+                border-radius: 999px;
+                background: $navy;
+            }
+        }
+    }
+
+    .offer_slide_card {
+        height: 100%;
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 16px 34px -24px rgba($navy, 0.16);
+        transition: transform 0.24s ease, border-color 0.24s ease;
+
+        &:hover {
+            transform: translateY(-4px);
+            border-color: rgba($navy, 0.3);
+        }
+
+        .slide_top_strip {
+            padding: 14px 18px;
+            background: linear-gradient(135deg, $navy 0%, $brand_deep 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+
+            .discount_tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-family: $font-heading;
+                font-size: 18px;
+                font-weight: 800;
+                color: $white;
+
+                svg {
+                    color: $gold;
+                    font-size: 14px;
+                }
+            }
+
+            .status_chip {
+                padding: 3px 10px;
+                border-radius: 999px;
+                font-family: $font-heading;
+                font-size: 10.5px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+
+                &.live {
+                    background: $gold;
+                    color: $navy;
+                }
+
+                &.upcoming {
+                    background: rgba($white, 0.18);
+                    color: $white;
+                }
+            }
+        }
+
+        &.is_upcoming .slide_top_strip {
+            background: linear-gradient(135deg, $gray_700 0%, $navy 100%);
+        }
+
+        .slide_body {
+            flex: 1 1 auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .cat_badge {
+                align-self: flex-start;
+                padding: 3px 10px;
+                border-radius: 999px;
+                background: $lightGreyBlue;
+                font-family: $font-heading;
+                font-size: 11px;
+                font-weight: 800;
+                color: $deepGreen;
+            }
+
+            h3 {
+                font-size: 17px;
+                font-weight: 800;
+                color: $navy;
+                line-height: 1.3;
+            }
+
+            p {
+                font-size: 13px;
+                line-height: 1.6;
+                color: $gray_600;
+            }
+
+            .slide_meta_pills {
+                margin-top: auto;
+                padding-top: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px;
+                font-size: 12px;
+                color: $gray_500;
+
+                span {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
+
+                    svg {
+                        color: $deepGreen;
+                        font-size: 11px;
+                    }
+
+                    strong {
+                        color: $navy;
+                    }
+                }
+            }
+        }
+
+        .slide_divider {
+            border-top: 1.5px dashed $gray_200;
+            margin: 0 14px;
+        }
+
+        .slide_footer {
+            padding: 14px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            .code_pill_row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 7px 8px 7px 14px;
+                border-radius: 10px;
+                background: $lightGreyBlue;
+                border: 1.5px dashed rgba($navy, 0.3);
+
+                code {
+                    font-family: $font-heading;
+                    font-size: 14.5px;
+                    font-weight: 800;
+                    letter-spacing: 1px;
+                    color: $navy;
+                }
+
+                .copy_btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
+                    padding: 6px 12px;
+                    border-radius: 8px;
+                    border: none;
+                    background: $navy;
+                    color: $white;
+                    font-family: $font-heading;
+                    font-size: 11.5px;
+                    font-weight: 700;
+                    cursor: pointer;
+                    transition: background 0.2s ease;
+
+                    &:hover:not(:disabled) {
+                        background: $brand_deep;
+                    }
+
+                    &.copied {
+                        background: $deepGreen;
+                    }
+
+                    &:disabled {
+                        background: $gray_300;
+                        color: $gray_600;
+                        cursor: not-allowed;
+                    }
+                }
+            }
+
+            .shop_cat_link {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                padding: 8px 12px;
+                border-radius: 9px;
+                background: $gray_50;
+                border: 1px solid $gray_200;
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                color: $navy;
+                transition: all 0.2s ease;
+
+                svg {
+                    font-size: 10.5px;
+                    color: $deepGreen;
+                    transition: transform 0.2s ease;
+                }
+
+                &:hover {
+                    background: $gold_soft;
+                    border-color: rgba($gold, 0.65);
+
+                    svg {
+                        transform: translateX(3px);
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 991px) {
+        padding: 64px 0;
+    }
+
+    @media (max-width: 575px) {
+        padding: 50px 0;
+
+        .offers_slider_head {
+            margin-bottom: 22px;
+
+            .slider_nav_controls button {
+                width: 34px;
+                height: 34px;
+                font-size: 11.5px;
+            }
+        }
+    }
+
+    @media (max-width: 320px) {
+        .offer_slide_card {
+
+            .slide_top_strip,
+            .slide_body,
+            .slide_footer {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+        }
+    }
+};

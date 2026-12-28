@@ -1,0 +1,730 @@
+// src\components\pages\AdminPanel\QuotesManagement\quotesManagement.scss
+@use '../../../../styles/variable' as *;
+
+.quotes_management_page {
+    width: 100%;
+    min-width: 0;
+
+    .crud_top_bar {
+        align-items: center;
+        gap: 16px 28px;
+
+        .crud_heading_col {
+            flex: 1 1 320px;
+            max-width: 720px;
+        }
+    }
+
+    .qt_stack_cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .qt_primary_txt {
+        font-family: $font-heading;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: $navy;
+        line-height: 1.35;
+    }
+
+    .qt_more_tag {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: $deepGreen;
+    }
+
+    .qt_total_val {
+        font-family: $font-heading;
+        font-size: 14.5px;
+        font-weight: 800;
+        color: $navy;
+        white-space: nowrap;
+    }
+
+    .qt_date_txt {
+        font-family: $font-heading;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: $navy;
+        white-space: nowrap;
+    }
+
+    .qt_sub_meta {
+        font-size: 11.5px;
+        color: $gray_500;
+        overflow-wrap: break-word;
+
+        strong {
+            color: $navy;
+        }
+    }
+}
+
+/* =========================================================================
+   ADD / EDIT MODAL LINE-ITEMS REPEATER
+   ========================================================================= */
+.qt_repeater_box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: $gray_50;
+    border: 1px solid $gray_200;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    .qt_repeater_card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 11px;
+        background: $white;
+        border: 1px solid $gray_200;
+        min-width: 0;
+
+        .qt_repeater_card_head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed $gray_200;
+
+            .qt_line_badge {
+                font-family: $font-heading;
+                font-size: 11.5px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                color: $navy;
+                background: $lightGreyBlue;
+                padding: 4px 10px;
+                border-radius: 999px;
+            }
+
+            .repeater_del_btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                height: 30px;
+                padding: 0 11px;
+                border-radius: 8px;
+                border: 1px solid rgba($festiveRed, 0.28);
+                background: rgba($festiveRed, 0.06);
+                color: $festiveRed;
+                font-family: $font-heading;
+                font-size: 11.5px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.18s ease;
+
+                svg {
+                    font-size: 11px;
+                }
+
+                &:hover:not(:disabled) {
+                    background: $festiveRed;
+                    border-color: $festiveRed;
+                    color: $white;
+                }
+
+                &:disabled {
+                    opacity: 0.35;
+                    cursor: not-allowed;
+                }
+            }
+        }
+    }
+
+    .qt_repeater_row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        align-items: end;
+        width: 100%;
+        min-width: 0;
+
+        .rep_input_col {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+
+            &.col_prod {
+                grid-column: span 2;
+            }
+
+            .rep_field_lbl {
+                font-family: $font-heading;
+                font-size: 11px;
+                font-weight: 700;
+                color: $gray_600;
+                letter-spacing: 0.2px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            input {
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+            }
+        }
+    }
+
+    .qt_repeater_footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 2px;
+
+        .repeater_add_btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1px dashed rgba($navy, 0.4);
+            background: $white;
+            color: $navy;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+
+            &:hover {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+            }
+        }
+
+        .qt_live_estimate {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: $lightGreyBlue;
+            font-size: 12.5px;
+            color: $gray_600;
+
+            strong {
+                font-family: $font-heading;
+                color: $navy;
+            }
+        }
+    }
+
+    @media (max-width: 991px) {
+        .qt_repeater_row {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            .rep_input_col.col_prod {
+                grid-column: span 2;
+            }
+        }
+    }
+
+    @media (max-width: 575px) {
+        padding: 10px;
+
+        .qt_repeater_card {
+            padding: 12px;
+        }
+
+        .qt_repeater_row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+
+            .rep_input_col.col_prod {
+                grid-column: span 1;
+            }
+        }
+
+        .qt_repeater_footer {
+            flex-direction: column;
+            align-items: stretch;
+
+            .repeater_add_btn,
+            .qt_live_estimate {
+                justify-content: center;
+            }
+        }
+    }
+}
+
+/* =========================================================================
+   VIEW MODAL STYLES (Portaled inside CustomModal)
+   ========================================================================= */
+.qt_view_stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .qt_view_sub {
+        font-family: $font-family;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: $gray_500;
+    }
+}
+
+.qt_contact_link {
+    color: $navy;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.18s ease;
+
+    &:hover {
+        color: $deepGreen;
+    }
+}
+
+.qt_address_line {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-family: $font-family;
+    font-weight: 600;
+
+    svg {
+        margin-top: 3px;
+        color: $deepGreen;
+        flex-shrink: 0;
+    }
+}
+
+.qt_muted_txt {
+    font-family: $font-family;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-style: italic;
+    color: $gray_400;
+}
+
+.qt_note_para {
+    margin: 0;
+    font-family: $font-family;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: $gray_700;
+    white-space: pre-line;
+}
+
+.qt_view_items_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .qt_view_item_card {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px;
+        border-radius: 12px;
+        background: $white;
+        border: 1px solid $gray_200;
+
+        .qt_item_left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+
+            .qt_item_head {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+
+                strong {
+                    font-family: $font-heading;
+                    font-size: 14px;
+                    font-weight: 800;
+                    color: $navy;
+                }
+            }
+
+            .qt_item_meta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px 14px;
+                font-family: $font-family;
+                font-size: 12px;
+                font-weight: 500;
+                color: $gray_600;
+
+                strong {
+                    color: $navy;
+                }
+
+                .qt_dec_pill {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
+
+                    svg {
+                        font-size: 11px;
+                        color: $deepGreen;
+                    }
+
+                    em {
+                        font-style: normal;
+                        color: $deepGreen;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+
+        .qt_item_price {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+            white-space: nowrap;
+
+            span {
+                font-family: $font-family;
+                font-size: 11.5px;
+                font-weight: 500;
+                color: $gray_500;
+            }
+
+            strong {
+                font-family: $font-heading;
+                font-size: 15px;
+                font-weight: 800;
+                color: $navy;
+            }
+        }
+
+        @media (max-width: 640px) {
+            flex-direction: column;
+
+            .qt_item_price {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: baseline;
+                padding-top: 8px;
+                border-top: 1px solid $gray_100;
+            }
+        }
+    }
+}
+
+.qt_financial_box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: $white;
+    border: 1px solid $gray_200;
+
+    .fin_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-family: $font-family;
+        font-size: 13px;
+        font-weight: 500;
+        color: $gray_600;
+
+        strong {
+            font-family: $font-heading;
+            font-weight: 700;
+            color: $navy;
+            white-space: nowrap;
+        }
+
+        &.is_discount {
+            color: $deepGreen;
+
+            strong {
+                color: $deepGreen;
+            }
+        }
+
+        &.is_grand {
+            margin-top: 4px;
+            padding-top: 10px;
+            border-top: 1.5px solid $gray_200;
+            font-family: $font-heading;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: $navy;
+
+            strong {
+                font-size: 18px;
+                font-weight: 800;
+                color: $deepGreen;
+            }
+        }
+    }
+}
+
+.qt_art_list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .qt_art_bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: $white;
+        border: 1px solid $gray_200;
+
+        .qt_art_info {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-width: 0;
+
+            .qt_art_thumb {
+                width: 34px;
+                height: 34px;
+                border-radius: 7px;
+                object-fit: cover;
+                border: 1px solid $gray_200;
+                flex-shrink: 0;
+            }
+
+            .qt_art_ico_box {
+                width: 34px;
+                height: 34px;
+                border-radius: 7px;
+                background: $gray_50;
+                border: 1px solid $gray_200;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 15px;
+                flex-shrink: 0;
+
+                .art_ic_pdf {
+                    color: $festiveRed;
+                }
+
+                .art_ic_vec,
+                .art_ic_img {
+                    color: $deepGreen;
+                }
+            }
+
+            .qt_art_name {
+                font-family: $font-heading;
+                font-size: 12.5px;
+                font-weight: 700;
+                color: $navy;
+                overflow-wrap: anywhere;
+            }
+        }
+
+        .qt_art_actions {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+
+            .qt_art_btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                padding: 6px 11px;
+                border-radius: 8px;
+                font-family: $font-heading;
+                font-size: 11.5px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.18s ease;
+
+                svg {
+                    font-size: 11px;
+                }
+
+                &.preview_btn {
+                    border: 1px solid rgba($navy, 0.3);
+                    background: $white;
+                    color: $navy;
+
+                    &:hover {
+                        background: $navy;
+                        border-color: $navy;
+                        color: $white;
+                    }
+                }
+
+                &.download_btn {
+                    border: 1px solid $deepGreen;
+                    background: $deepGreen;
+                    color: $white;
+
+                    &:hover:not(:disabled) {
+                        background: $navy;
+                        border-color: $navy;
+                    }
+
+                    &:disabled {
+                        opacity: 0.6;
+                        cursor: not-allowed;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* =========================================================================
+   ARTWORK PREVIEW MODAL (Portaled inside CustomModal)
+   ========================================================================= */
+.qt_art_preview_modal {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .art_preview_meta_bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: $gray_50;
+        border: 1px solid $gray_200;
+
+        .art_preview_client_txt {
+            font-family: $font-heading;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: $navy;
+        }
+    }
+
+    .art_preview_canvas {
+        width: 100%;
+        min-height: 240px;
+        max-height: 460px;
+        padding: 18px;
+        border-radius: 14px;
+        border: 1px solid $gray_200;
+        background:
+            repeating-conic-gradient($gray_100 0% 25%, $white 0% 50%) 50% / 18px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        img {
+            max-width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 28px -12px rgba($navy, 0.25);
+        }
+    }
+
+    .art_preview_pdf_frame {
+        width: 100%;
+        height: 440px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid $gray_200;
+        background: $gray_50;
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    }
+
+    .art_preview_vector_box {
+        padding: 36px 24px;
+        border-radius: 14px;
+        background: $lightGreyBlue;
+        border: 1.5px dashed rgba($navy, 0.28);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        .vec_big_icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: $white;
+            border: 1px solid $gray_200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: $navy;
+        }
+
+        strong {
+            font-family: $font-heading;
+            font-size: 15px;
+            font-weight: 800;
+            color: $navy;
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            max-width: 420px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: $gray_600;
+            margin: 0;
+        }
+    }
+}
+
+.qt_open_tab_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid $gray_300;
+    background: $white;
+    color: $navy;
+    font-family: $font-heading;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.18s ease;
+
+    svg {
+        font-size: 11px;
+        color: $deepGreen;
+    }
+
+    &:hover {
+        background: $lightGreyBlue;
+        border-color: $navy;
+    }
+}

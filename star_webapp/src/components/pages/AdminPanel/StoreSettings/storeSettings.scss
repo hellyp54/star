@@ -1,0 +1,462 @@
+// src\components\pages\AdminPanel\StoreSettings\storeSettings.scss
+@use '../../../../styles/variable' as *;
+
+.store_settings_page {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    /* Page Header */
+    .settings_top_bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px 28px;
+
+        .settings_heading_col {
+            flex: 1 1 320px;
+            max-width: 720px;
+            min-width: 0;
+
+            h1 {
+                font-size: clamp(22px, 2.5vw, 28px);
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                color: $navy;
+                margin-bottom: 4px;
+            }
+
+            p {
+                font-size: 13.5px;
+                color: $gray_500;
+                line-height: 1.5;
+            }
+        }
+
+        .settings_header_actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    }
+
+    /* Tabs Bar */
+    .settings_tabs_bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 16px;
+        background: $white;
+        border: 1px solid $gray_200;
+        box-shadow: 0 10px 24px -18px rgba($navy, 0.14);
+
+        .settings_tab_btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 11px;
+            border: none;
+            background: transparent;
+            font-family: $font-heading;
+            font-size: 13px;
+            font-weight: 700;
+            color: $gray_600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            svg {
+                font-size: 13px;
+                color: $gray_400;
+                flex-shrink: 0;
+                transition: color 0.2s ease;
+            }
+
+            &:hover {
+                background: $gray_50;
+                color: $navy;
+
+                svg {
+                    color: $navy;
+                }
+            }
+
+            &.active {
+                background: $navy;
+                color: $white;
+
+                svg {
+                    color: $gold;
+                }
+            }
+        }
+    }
+
+    /* Main Form Card */
+    .settings_form_card {
+        background: $white;
+        border: 1px solid $gray_200;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 14px 32px -24px rgba($navy, 0.14);
+    }
+
+    .settings_section_body {
+        padding: 26px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+
+        .section_intro {
+            padding-bottom: 14px;
+            border-bottom: 1px solid $gray_200;
+
+            h2 {
+                font-family: $font-heading;
+                font-size: 18px;
+                font-weight: 800;
+                color: $navy;
+                margin-bottom: 4px;
+            }
+
+            p {
+                font-size: 13px;
+                color: $gray_500;
+                line-height: 1.5;
+            }
+        }
+    }
+
+    /* Responsive Form Grids */
+    .settings_grid {
+        display: grid;
+        gap: 16px;
+
+        &.cols_2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &.cols_3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .st_field {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        &.span_full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-family: $font-heading;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: $navy;
+
+            .req_star {
+                color: $festiveRed;
+            }
+        }
+
+        input:not([type="checkbox"]),
+        textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 10px;
+            border: 1.5px solid $gray_200;
+            background: $gray_50;
+            font-size: 13.5px;
+            color: $navy;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+
+            &::placeholder {
+                color: $gray_400;
+            }
+
+            &:focus {
+                background: $white;
+                border-color: $navy;
+                box-shadow: 0 0 0 3px rgba($navy, 0.08);
+            }
+        }
+
+        input:not([type="checkbox"]) {
+            height: 44px;
+        }
+
+        .st_hint {
+            font-size: 11.5px;
+            color: $gray_400;
+        }
+
+        &.has_error {
+
+            input:not([type="checkbox"]),
+            textarea {
+                border-color: $festiveRed;
+                background: rgba($festiveRed, 0.03);
+            }
+        }
+
+        .st_err {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: $festiveRed;
+
+            svg {
+                font-size: 11px;
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    /* Australian State Shipping Rates Sub-Card */
+    .state_rates_box {
+        padding: 18px 20px;
+        border-radius: 14px;
+        background: $gray_50;
+        border: 1px solid $gray_200;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .state_rates_head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            h3 {
+                font-family: $font-heading;
+                font-size: 14px;
+                font-weight: 800;
+                color: $navy;
+            }
+
+            span {
+                font-size: 12px;
+                font-weight: 600;
+                color: $deepGreen;
+            }
+        }
+
+        .state_rates_grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+
+            .st_field input {
+                background: $white;
+            }
+        }
+    }
+
+    /* Toggle Switch Cards */
+    .settings_toggles_group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        .st_toggle_card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: $gray_50;
+            border: 1px solid $gray_200;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+
+            &:hover {
+                border-color: rgba($navy, 0.3);
+                background: $lightGreyBlue;
+            }
+
+            .toggle_text {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                min-width: 0;
+
+                strong {
+                    font-family: $font-heading;
+                    font-size: 13.5px;
+                    font-weight: 700;
+                    color: $navy;
+                }
+
+                span {
+                    font-size: 12px;
+                    color: $gray_500;
+                    line-height: 1.45;
+                }
+            }
+
+            input[type="checkbox"] {
+                position: absolute;
+                opacity: 0;
+                width: 0;
+                height: 0;
+
+                &:checked+.toggle_switch {
+                    background: $deepGreen;
+
+                    &::after {
+                        transform: translateX(20px);
+                    }
+                }
+            }
+
+            .toggle_switch {
+                width: 44px;
+                height: 24px;
+                border-radius: 999px;
+                background: $gray_300;
+                position: relative;
+                flex-shrink: 0;
+                transition: background 0.22s ease;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    top: 3px;
+                    left: 3px;
+                    width: 18px;
+                    height: 18px;
+                    border-radius: 50%;
+                    background: $white;
+                    box-shadow: 0 2px 6px rgba($black, 0.18);
+                    transition: transform 0.22s ease;
+                }
+            }
+        }
+    }
+
+    /* Form Footer */
+    .settings_form_footer {
+        padding: 16px 28px;
+        background: $lightGreyBlue;
+        border-top: 1px solid $gray_200;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        .footer_hint {
+            font-size: 12.5px;
+            color: $gray_600;
+        }
+
+        .footer_btns {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+
+    @media (max-width: 1199px) {
+        .state_rates_box .state_rates_grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 991px) {
+        .settings_grid.cols_3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .settings_section_body {
+            padding: 22px 20px;
+        }
+
+        .settings_form_footer {
+            padding: 14px 20px;
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        .settings_grid.cols_2,
+        .settings_grid.cols_3 {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .settings_tabs_bar {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            .settings_tab_btn {
+                justify-content: center;
+                padding: 10px 10px;
+                font-size: 12px;
+            }
+        }
+    }
+
+    @media (max-width: 575px) {
+        .settings_header_actions {
+            width: 100%;
+
+            button {
+                flex: 1;
+            }
+        }
+
+        .state_rates_box {
+            padding: 14px;
+
+            .state_rates_grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .settings_form_footer {
+            flex-direction: column;
+            align-items: stretch;
+
+            .footer_btns {
+                width: 100%;
+
+                button {
+                    flex: 1;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 360px) {
+        .settings_tabs_bar {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
+
+/* Reset Confirmation Modal Text */
+.st_reset_copy {
+    font-size: 14px;
+    line-height: 1.65;
+    color: $gray_700;
+    margin: 0;
+}

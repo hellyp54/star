@@ -1,0 +1,389 @@
+// src\components\pages\UserPanel\HomePage\sections\ClientsWeServe\clientsWeServe.scss
+@use '../../../../../../styles/variable' as *;
+
+.clients_kinetic_section {
+    padding: 108px 0;
+    background: $white;
+    border-bottom: 1px solid $gray_100;
+    overflow: hidden;
+
+    .clients_header_grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: end;
+        margin-bottom: 52px;
+
+        .minimal_label {
+            display: inline-block;
+            font-family: $font-heading;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: $deepGreen;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: clamp(24px, 3.2vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.9px;
+            color: $navy;
+            line-height: 1.15;
+        }
+
+        p {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: $gray_600;
+        }
+    }
+
+    .marquee_stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 44px;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 110px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        &::before {
+            left: 0;
+            background: linear-gradient(90deg, $white 0%, rgba($white, 0) 100%);
+        }
+
+        &::after {
+            right: 0;
+            background: linear-gradient(270deg, $white 0%, rgba($white, 0) 100%);
+        }
+
+        .marquee_row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: max-content;
+
+            &:hover {
+                animation-play-state: paused;
+            }
+        }
+
+        .track_left {
+            animation: marqueeLeft 34s linear infinite;
+        }
+
+        .track_right {
+            animation: marqueeRight 36s linear infinite;
+        }
+
+        .sector_marquee_pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            background: $gray_50;
+            border: 1.5px solid $gray_200;
+            font-family: $font-heading;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: $navy;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.24s ease;
+
+            .pill_ico {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: $lightGreyBlue;
+                color: $deepGreen;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 13px;
+                transition: all 0.24s ease;
+            }
+
+            &:hover {
+                border-color: $gold;
+                background: $gold_soft;
+                transform: translateY(-2px);
+            }
+
+            &.active {
+                background: $navy;
+                border-color: $navy;
+                color: $white;
+                box-shadow: 0 12px 24px -10px rgba($navy, 0.35);
+
+                .pill_ico {
+                    background: $white;
+                    color: $navy;
+                }
+            }
+        }
+    }
+
+    .sector_spotlight_card {
+        padding: 28px 34px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, $lightGreyBlue 0%, $white 55%, $gold_soft 100%);
+        border: 1px solid $gray_200;
+        box-shadow: 0 18px 40px -22px rgba($navy, 0.14);
+
+        .spotlight_flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .spotlight_left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            .sector_avatar {
+                width: 52px;
+                height: 52px;
+                border-radius: 16px;
+                background: $navy;
+                color: $white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 21px;
+                flex-shrink: 0;
+            }
+
+            .hint_text {
+                display: block;
+                font-size: 11.5px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.7px;
+                color: $deepGreen;
+            }
+
+            h3 {
+                font-size: 20px;
+                font-weight: 800;
+                color: $navy;
+            }
+        }
+
+        .recommended_chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+
+            .rec_chip {
+                padding: 8px 14px;
+                border-radius: 10px;
+                background: $white;
+                border: 1px solid $gray_200;
+                font-size: 13px;
+                font-weight: 600;
+                color: $navy;
+            }
+        }
+
+        .sector_cta_link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: $navy;
+            color: $white;
+            font-family: $font-heading;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.22s ease;
+
+            svg {
+                color: $white;
+                font-size: 11px;
+                transition: transform 0.22s ease;
+            }
+
+            &:hover {
+                background: $brand_deep;
+
+                svg {
+                    transform: translateX(3px);
+                }
+            }
+        }
+    }
+
+    @media (min-width: 1440px) {
+        padding: 124px 0;
+    }
+
+    @media (max-width: 1199px) {
+        .clients_header_grid {
+            gap: 32px;
+        }
+    }
+
+    @media screen and (max-width: 1199px) {
+        .sector_spotlight_card {
+            .spotlight_flex {
+                flex-direction: column;
+                align-items: flex-start;
+                .recommended_chips {
+                    width: 100%;
+                    justify-content: flex-start;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1024px) {
+        padding: 84px 0;
+
+        .clients_header_grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        .sector_spotlight_card {
+            padding: 24px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        padding: 68px 0;
+
+        .marquee_stage {
+
+            &::before,
+            &::after {
+                width: 36px;
+            }
+
+            .sector_marquee_pill {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+
+        .sector_spotlight_card {
+            padding: 22px 18px;
+
+            .recommended_chips {
+                justify-content: flex-start;
+            }
+        }
+    }
+
+    @media (max-width: 640px) {
+        .sector_spotlight_card .sector_cta_link {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 575px) {
+        padding: 56px 0;
+    }
+
+    @media (max-width: 320px) {
+        padding: 44px 0;
+
+        .marquee_stage {
+            margin-bottom: 28px;
+
+            &::before,
+            &::after {
+                width: 18px;
+            }
+
+            .sector_marquee_pill {
+                padding: 8px 14px;
+                font-size: 12px;
+                gap: 7px;
+
+                .pill_ico {
+                    width: 24px;
+                    height: 24px;
+                    font-size: 11px;
+                }
+            }
+        }
+
+        .sector_spotlight_card {
+            padding: 16px 14px;
+            border-radius: 16px;
+
+            .spotlight_left {
+                gap: 12px;
+
+                .sector_avatar {
+                    width: 42px;
+                    height: 42px;
+                    font-size: 17px;
+                    border-radius: 12px;
+                }
+
+                h3 {
+                    font-size: 17px;
+                }
+            }
+
+            .recommended_chips .rec_chip {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+        }
+    }
+
+    @media (max-width: 280px) {
+        .sector_spotlight_card {
+            padding: 14px 12px;
+
+            .spotlight_left h3 {
+                font-size: 15.5px;
+            }
+        }
+    }
+}
+
+@keyframes marqueeLeft {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes marqueeRight {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
